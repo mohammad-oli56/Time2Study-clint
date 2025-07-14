@@ -108,8 +108,9 @@ const router = createBrowserRouter([
             },
             //------------------- 
             {
-                path: '/dashboard/upload',
-                element: <All_materials></All_materials>
+                path: '/dashboard/viewAllmaterials',
+                element: <All_materials></All_materials>,
+                loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
             },
             {
                 path: '/dashboard/viewmaterials',

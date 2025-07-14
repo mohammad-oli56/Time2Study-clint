@@ -50,20 +50,20 @@ const Sidebar = () => {
                     </NavLink>
                     </div>
                 }
-
+ {/* role==='admin'&&  */}
                    {
-                    role==='admin'&&  <div>
+                    <div>
                      <h1 className="text-center font-semibold text-gray-600 mt-4 mb-2">Admin Dashboard</h1>
                     <NavLink to="/" className="btn flex items-center gap-2">
                         <FaUsers /> All Users
                     </NavLink>
-                    <NavLink to="/" className="btn flex items-center gap-2">
+                    <NavLink to="/all-session" className="btn flex items-center gap-2">
                         <FaChalkboardTeacher /> All Sessions
                     </NavLink>
                     <NavLink to="/" className="btn flex items-center gap-2">
                         <RiFolderUserLine /> Requests
                     </NavLink>
-                    <NavLink to="/" className="btn flex items-center gap-2">
+                    <NavLink to="/dashboard/viewAllmaterials" className="btn flex items-center gap-2">
                         <IoDocumentTextOutline /> All Materials
                     </NavLink>
                    </div>

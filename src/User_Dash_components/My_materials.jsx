@@ -64,8 +64,7 @@ const My_materials = () => {
                                         <p className="text-sm text-gray-500 ">
                                             Session: {material.sessionTitle}
                                         </p>
-                                        <h2 className="text-lg font-semibold text-gray-800">Message:
-                                            {material.materialTitle}
+                                        <h2 className="text-lg font-semibold text-gray-800">Message: {material.materialTitle}
                                         </h2>
                                         
                                         <a
