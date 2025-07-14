@@ -30,8 +30,8 @@ const {userprofile}=useContext(AuthContext)
 };
 
   return (
-    <div className="flex justify-center items-start pt-6 w-full bg-gray-200 px-4">
-      <div className="w-full max-w-2xl bg-white p-6 rounded-2xl shadow-md">
+    <div className="flex justify-center items-start pt-6 w-full bg-gray-100 px-4">
+      <div className="w-full  bg-white p-6 rounded-2xl shadow-md">
         <h1 className="text-2xl font-semibold text-center mb-6 text-cyan-600">
           Create a New Note
         </h1>

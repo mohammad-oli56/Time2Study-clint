@@ -68,7 +68,7 @@ const CreatSession = () => {
 
   return (
     <div className="min-h-screen w-full bg-gray-100 p-6">
-      <div className="max-w-4xl mx-auto bg-white p-6 rounded-xl shadow-md">
+      <div className=" mx-auto bg-white p-6 rounded-xl shadow-md">
         <h1 className="text-2xl font-bold text-center text-cyan-700 mb-6">Create a Study Session</h1>
 
         <form onSubmit={handleSubmit} className="space-y-4">

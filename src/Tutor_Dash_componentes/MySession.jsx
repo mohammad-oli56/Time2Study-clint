@@ -32,7 +32,7 @@ const MySession = () => {
 
   return (
     <div className="min-h-screen w-full bg-gray-100 p-6">
-      <div className="w-full max-w-3xl mx-auto">
+      <div className="w-full  mx-auto">
         <h1 className="text-2xl font-semibold mb-6 text-center text-blue-700">My Sessions</h1>
 
         {loading && <p className="text-center text-gray-600">Loading sessions...</p>}

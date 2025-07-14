@@ -24,6 +24,7 @@ import Requests from '../Admin_dash_components/Requests'
 import Private from "../Private/Private";
 import All_session from "../Components/All_session";
 import Details from "../Components/Details";
+import Upload from "../Tutor_Dash_componentes/Upload";
 
 
 const router = createBrowserRouter([
@@ -59,7 +60,7 @@ const router = createBrowserRouter([
     },
     {
         path: '/dashboard',
-        element: <Dashboardlayout></Dashboardlayout> ,
+        element: <Dashboardlayout></Dashboardlayout>,
         children: [
             {
                 path: '/dashboard',
@@ -99,10 +100,12 @@ const router = createBrowserRouter([
                 path: '/dashboard/viewmaterials',
                 element: <ViewMaterials></ViewMaterials>
             },
-            // {
-            //     path:'/upload/:id'
-                
-            // },
+            {
+                path: '/dashboard/upload/:id',
+                element: <Upload></Upload>,
+                loader: ({ params }) =>
+                    fetch(`${import.meta.env.VITE_SERVER_URL}/upload/${params.id}`)
+            },
             //------------------- 
             {
                 path: '/dashboard/upload',
