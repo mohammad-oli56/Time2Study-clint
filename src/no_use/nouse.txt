@@ -1,0 +1,97 @@
+ const handleForm = async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const username = formData.get("username");
+    const email = formData.get("email");
+    const password = formData.get("password");
+    const confirmPassword = formData.get("confirmPassword");
+    const profileImage = formData.get("profile");
+
+    const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
+
+    if (!username) {
+      toast.error("Username is required.");
+      return;
+    }
+
+    if (!profileImage || profileImage.size === 0) {
+      toast.error("Please upload a profile image.");
+      return;
+    }
+
+    if (!passwordPattern.test(password)) {
+      toast.error(
+        "Password must contain at least 1 uppercase, 1 lowercase, 1 digit, and be 6+ characters."
+      );
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      toast.error("Passwords do not match.");
+      return;
+    }
+
+    try {
+      const result =  signup(email, password);
+      
+      const user = result.user;
+      console.log(user)
+      
+      
+
+    
+      await updateProfile(user, {
+        displayName: username,
+        photoURL: URL.createObjectURL(profileImage), 
+      });
+
+      const userData = {
+              name,
+              email,
+            
+            };
+      
+            await seveUserinDb(userData);
+      
+
+      toast.success("Signed up successfully");
+      form.reset();
+      navigate(from);
+    } catch (error) {
+      console.error(error);
+      toast.error(error.message || "Signup failed");
+    }
+  };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ------------------------------------------
+
+
+
+
+  // const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
+    // if (!passwordRegex.test(password)) {
+    //   toast.error("Password must contain at least 6 characters, including uppercase, lowercase, and a number.", {
+    //     position: "top-right",
+    //     autoClose: 5000,
+    //     theme: "light",
+    //   });
+    //   return;
+    // }
