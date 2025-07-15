@@ -16,7 +16,7 @@ const Sidebar = () => {
                 <div className="flex flex-col gap-2">
 
                 {
-                    role==='customer' &&  <div>
+                    role==='student' &&  <div>
                        <h1 className="text-center font-semibold text-gray-600 mb-2">My Dashboard</h1>
                     <NavLink to="/dashboard/mybookings" className="btn flex items-center gap-2">
                         <IoBookOutline /> My Bookings
@@ -54,7 +54,7 @@ const Sidebar = () => {
                    {
                     <div>
                      <h1 className="text-center font-semibold text-gray-600 mt-4 mb-2">Admin Dashboard</h1>
-                    <NavLink to="/" className="btn flex items-center gap-2">
+                    <NavLink to="/dashboard/viewAllusers" className="btn flex items-center gap-2">
                         <FaUsers /> All Users
                     </NavLink>
                     <NavLink to="/all-session" className="btn flex items-center gap-2">

@@ -25,6 +25,8 @@ import Private from "../Private/Private";
 import All_session from "../Components/All_session";
 import Details from "../Components/Details";
 import Upload from "../Tutor_Dash_componentes/Upload";
+import Adminroute from "./Adminroute";
+import CoustomerRoute from "./CoustomerRoute";
 
 
 const router = createBrowserRouter([
@@ -86,19 +88,19 @@ const router = createBrowserRouter([
             // ---------------
             {
                 path: '/dashboard/creatsession',
-                element: <CreatSession></CreatSession>
+                element: <Private><CoustomerRoute><CreatSession></CreatSession></CoustomerRoute></Private>
             },
             {
                 path: '/dashboard/mysession',
-                element: <MySession></MySession>
+                element:<Private><CoustomerRoute> <MySession></MySession></CoustomerRoute></Private>
             },
             {
                 path: '/dashboard/upload',
-                element: <UploadMaterials></UploadMaterials>
+                element: <Private><CoustomerRoute><CreatSession></CreatSession></CoustomerRoute></Private>
             },
             {
                 path: '/dashboard/viewmaterials',
-                element: <ViewMaterials></ViewMaterials>
+                element: <Private><CoustomerRoute><ViewMaterials></ViewMaterials></CoustomerRoute></Private>
             },
             {
                 path: '/dashboard/upload/:id',
@@ -117,8 +119,8 @@ const router = createBrowserRouter([
                 element: <AllSessions></AllSessions>
             },
             {
-                path: '/dashboard/viewmaterials',
-                element: <AllUsers></AllUsers>
+                path: '/dashboard/viewAllusers',
+                element: <Private><Adminroute><AllUsers></AllUsers></Adminroute></Private>
             },
             {
                 path: '/dashboard/viewmaterials',
