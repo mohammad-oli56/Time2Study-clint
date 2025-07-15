@@ -34,6 +34,7 @@ console.log(userprofile)
         
         <th>Name</th>
         <th>Email</th>
+        <th>Status</th>
         <th>Current Role</th>
         <th>Change Role</th>
       </tr>

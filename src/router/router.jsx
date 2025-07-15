@@ -28,6 +28,7 @@ import Upload from "../Tutor_Dash_componentes/Upload";
 import Adminroute from "./Adminroute";
 import CoustomerRoute from "./CoustomerRoute";
 import TutorRoute from "./TutorRoute";
+import BecomeTutorForm from "../User_Dash_components/BecomeTutorForm";
 
 
 const router = createBrowserRouter([
@@ -70,6 +71,7 @@ const router = createBrowserRouter([
                 index: true,
                 Component: First,
             },
+            // ------------student
             {
                 path: '/dashboard/mybookings',
                 element: <My_Bookings></My_Bookings>
@@ -85,6 +87,10 @@ const router = createBrowserRouter([
             {
                 path: '/dashboard/materials',
                 element: <My_materials></My_materials>
+            },
+            {
+                path:'/dashboard/becometutor',
+                element:<BecomeTutorForm></BecomeTutorForm>
             },
             // --------------- tutor
             {
@@ -124,8 +130,8 @@ const router = createBrowserRouter([
                 element: <Private><Adminroute><AllUsers></AllUsers></Adminroute></Private>
             },
             {
-                path: '/dashboard/viewmaterials',
-                element: <Private><Adminroute><Requests></Requests></Adminroute></Private>
+                path: '/dashboard/request',
+                element: <Requests></Requests>
             },
             // ------------
             {
