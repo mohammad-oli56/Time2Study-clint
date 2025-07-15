@@ -16,7 +16,7 @@ const CoustomerRoute = ({children}) => {
     }
 
     // ✅ যদি রোল customer না হয়, তাহলে হোমে রিডাইরেক্ট
-    if (role !== 'customer') {
+    if (role !== 'student') {
         return <Navigate to="/" />
     }
 

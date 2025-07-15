@@ -27,6 +27,7 @@ import Details from "../Components/Details";
 import Upload from "../Tutor_Dash_componentes/Upload";
 import Adminroute from "./Adminroute";
 import CoustomerRoute from "./CoustomerRoute";
+import TutorRoute from "./TutorRoute";
 
 
 const router = createBrowserRouter([
@@ -85,22 +86,22 @@ const router = createBrowserRouter([
                 path: '/dashboard/materials',
                 element: <My_materials></My_materials>
             },
-            // ---------------
+            // --------------- tutor
             {
                 path: '/dashboard/creatsession',
-                element: <Private><CoustomerRoute><CreatSession></CreatSession></CoustomerRoute></Private>
+                element: <Private><TutorRoute><CreatSession></CreatSession></TutorRoute></Private>
             },
             {
                 path: '/dashboard/mysession',
-                element:<Private><CoustomerRoute> <MySession></MySession></CoustomerRoute></Private>
+                element:<Private><TutorRoute> <MySession></MySession></TutorRoute></Private>
             },
             {
                 path: '/dashboard/upload',
-                element: <Private><CoustomerRoute><CreatSession></CreatSession></CoustomerRoute></Private>
+                element: <Private><TutorRoute><UploadMaterials></UploadMaterials></TutorRoute></Private>
             },
             {
                 path: '/dashboard/viewmaterials',
-                element: <Private><CoustomerRoute><ViewMaterials></ViewMaterials></CoustomerRoute></Private>
+                element: <Private><TutorRoute><ViewMaterials></ViewMaterials></TutorRoute></Private>
             },
             {
                 path: '/dashboard/upload/:id',
@@ -108,15 +109,15 @@ const router = createBrowserRouter([
                 loader: ({ params }) =>
                     fetch(`${import.meta.env.VITE_SERVER_URL}/upload/${params.id}`)
             },
-            //------------------- 
+            //------------------- admin
             {
                 path: '/dashboard/viewAllmaterials',
-                element: <All_materials></All_materials>,
+                element: <Private><Adminroute><All_materials></All_materials></Adminroute></Private>,
                 loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
             },
             {
                 path: '/dashboard/viewmaterials',
-                element: <AllSessions></AllSessions>
+                element: <Private><Adminroute><AllSessions></AllSessions></Adminroute></Private>
             },
             {
                 path: '/dashboard/viewAllusers',
@@ -124,7 +125,7 @@ const router = createBrowserRouter([
             },
             {
                 path: '/dashboard/viewmaterials',
-                element: <Requests></Requests>
+                element: <Private><Adminroute><Requests></Requests></Adminroute></Private>
             },
             // ------------
             {

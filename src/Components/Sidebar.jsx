@@ -8,7 +8,7 @@ import useRole from '../hook/useRole';
 
 const Sidebar = () => {
     const [role,isloading]=useRole()
-    console.log(role,isloading)
+    // console.log(role,isloading)
     return (
         <div className="">
             <label htmlFor="" aria-label="close sidebar" className="drawer-overlay"></label>
