@@ -31,8 +31,10 @@ const Navbar = () => {
                     <ul className="menu menu-horizontal px-1 space-x-4">
                         <NavLink to="/" className="btn">Home</NavLink>
                         <NavLink to="/all-session" className="btn">Explore All</NavLink>
+                        <NavLink to="/tutors" className="btn">Tutors</NavLink>
                         <NavLink to="/dashboard" className="btn">Dashboard</NavLink>
                         <NavLink to="/" className="btn">Help Center</NavLink>
+                        
 
 
                     </ul>

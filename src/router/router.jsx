@@ -29,6 +29,7 @@ import Adminroute from "./Adminroute";
 import CoustomerRoute from "./CoustomerRoute";
 import TutorRoute from "./TutorRoute";
 import BecomeTutorForm from "../User_Dash_components/BecomeTutorForm";
+import AllTutors from "../Components/AllTutors";
 
 
 const router = createBrowserRouter([
@@ -52,6 +53,10 @@ const router = createBrowserRouter([
                 loader: ({ params }) => fetch(`${import.meta.env.VITE_SERVER_URL}/sesstion-byid/${params.id}`),
                 element: <Private><Details></Details></Private>
             },
+            {
+                path:'/tutors',
+                element:<AllTutors></AllTutors>
+            }
         ]
     },
     {
