@@ -95,3 +95,52 @@
     //   });
     //   return;
     // }
+
+
+     <div className="card bg-gray-50 shadow-sm w-full rounded-lg overflow-hidden flex gap-4 p-4 items-center">
+      {/* Image with fixed 50x50 */}
+      <div className="relative flex-shrink-0">
+        <img
+          src={image}
+          alt="Session"
+          className="w-full h-auto object-cover rounded-md" // 50px = 12 (3rem) Tailwind
+        />
+
+        {/* Days Left Badge */}
+        {!isOver ? (
+          <div className="absolute top-0 left-0 bg-green-600 text-white px-1.5 py-0.5 rounded text-xs font-semibold shadow-lg">
+            {daysLeft} দিন বাকি
+          </div>
+        ) : (
+          <p className="absolute top-0 left-0 bg-red-600 text-white px-1.5 py-0.5 rounded text-xs font-semibold shadow-lg">
+            Date Over
+          </p>
+        )}
+      </div>
+
+        
+      {/* Text content flex-grow to take rest of width */}
+      <div className=" text-left">
+        <h3 className="text-xl font-bold mb-1">Title</h3>
+        <p className="text-gray-800 mb-2 truncate">{title}</p>
+
+        <h3 className="text-lg font-semibold mb-1">Description</h3>
+        <p className="text-gray-700 truncate">{description || 'No description available'}</p>
+      </div>
+
+      {/* Button */}
+      <div className=" ml-4">
+        {isOver ? (
+          <button
+            className="btn bg-gray-300 text-red-600 cursor-not-allowed"
+            disabled
+          >
+            Date Over
+          </button>
+        ) : (
+          <Link to={`/details/${_id}`}>
+            <button className="btn btn-primary">View Details</button>
+          </Link>
+        )}
+      </div>
+    </div>
