@@ -30,6 +30,7 @@ import CoustomerRoute from "./CoustomerRoute";
 import TutorRoute from "./TutorRoute";
 import BecomeTutorForm from "../User_Dash_components/BecomeTutorForm";
 import AllTutors from "../Components/AllTutors";
+import Session_Request from "../Admin_dash_components/Session_Request";
 
 
 const router = createBrowserRouter([
@@ -100,7 +101,8 @@ const router = createBrowserRouter([
             // --------------- tutor
             {
                 path: '/dashboard/creatsession',
-                element: <Private><TutorRoute><CreatSession></CreatSession></TutorRoute></Private>
+                element:<CreatSession></CreatSession> 
+                //<Private><TutorRoute></TutorRoute></Private>
             },
             {
                 path: '/dashboard/mysession',
@@ -137,6 +139,11 @@ const router = createBrowserRouter([
             {
                 path: '/dashboard/request',
                 element: <Requests></Requests>
+            },
+            {
+                path:'/dashboard/session-request',
+                element:<Session_Request></Session_Request>,
+                 loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
             },
             // ------------
             {

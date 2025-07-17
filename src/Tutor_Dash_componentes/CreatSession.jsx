@@ -50,6 +50,7 @@ const CreatSession = () => {
       fee,
       image: imageurl,
       email: userprofile?.email,
+      status: "not-approved"
     };
 
     try {

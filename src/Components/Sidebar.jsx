@@ -74,6 +74,9 @@ const Sidebar = () => {
                             <NavLink to="/dashboard/viewAllmaterials" className="btn flex items-center gap-2">
                                 <IoDocumentTextOutline /> All Materials
                             </NavLink>
+                            <NavLink to="/dashboard/session-request" className="btn flex items-center gap-2">
+                                <IoDocumentTextOutline /> Session Request
+                            </NavLink>
                         </div>
                     }
 
