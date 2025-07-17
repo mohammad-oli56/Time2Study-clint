@@ -55,6 +55,9 @@ const Sidebar = () => {
                             <NavLink to="/dashboard/viewmaterials" className="btn flex items-center gap-2">
                                 <MdOutlineViewList /> View Materials
                             </NavLink>
+                             <NavLink to="/dashboard/reject" className="btn flex items-center gap-2">
+                                <MdOutlineViewList /> Rejected Sessions
+                            </NavLink>
 
                         </div>
                     }

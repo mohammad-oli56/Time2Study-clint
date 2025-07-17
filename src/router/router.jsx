@@ -31,6 +31,7 @@ import TutorRoute from "./TutorRoute";
 import BecomeTutorForm from "../User_Dash_components/BecomeTutorForm";
 import AllTutors from "../Components/AllTutors";
 import Session_Request from "../Admin_dash_components/Session_Request";
+import Reject from "../Tutor_Dash_componentes/Reject";
 
 
 const router = createBrowserRouter([
@@ -121,6 +122,10 @@ const router = createBrowserRouter([
                 element: <Upload></Upload>,
                 loader: ({ params }) =>
                     fetch(`${import.meta.env.VITE_SERVER_URL}/upload/${params.id}`)
+            },
+            {
+                path: '/dashboard/reject',
+                element:<Reject></Reject>
             },
             //------------------- admin
             {
