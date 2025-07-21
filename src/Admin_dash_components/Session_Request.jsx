@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { toast } from 'react-toastify';
 
 const Session_Request = () => {
   const [allSessions, setAllSessions] = useState([]);
@@ -30,6 +31,7 @@ const Session_Request = () => {
           )
         );
       }
+       toast.success(`Session ${newStatus === 'approved' ? 'approved' : 'rejected'} successfully!`);
     } catch (err) {
       console.error('Status update failed', err);
     }

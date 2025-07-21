@@ -4,6 +4,7 @@ import { useContext } from "react";
 import { AuthContext } from "../contex/AuthContex";
 import axios from "axios";
 import { imageUpload } from "../api/utils";
+import { toast } from "react-toastify";
 
 const CreatSession = () => {
   const { userprofile } = useContext(AuthContext);
@@ -59,8 +60,8 @@ const CreatSession = () => {
         sessionData
       );
       console.log("Server response:", response.data);
-      alert("Session added successfully!");
-      form.reset();
+     toast.success("Session added successfully!");
+      // form.reset();
     } catch (error) {
       console.error("Error sending data:", error);
       alert("Failed to add session");
