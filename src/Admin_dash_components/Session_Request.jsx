@@ -37,7 +37,7 @@ const Session_Request = () => {
     }
   };
 
-  const pendingSessions = allSessions.filter(item => item.status === 'not-approved');
+  const pendingSessions = allSessions.filter(item => item.status === 'not-approved' || item.status === 'pending');
 
   if (loading) return <p className="text-center mt-10">Loading...</p>;
 
