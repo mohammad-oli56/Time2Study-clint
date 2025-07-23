@@ -12,7 +12,7 @@ const useRole = () => {
             setRole(data?.role)
             setIsloading(false)
         }
-        fetchuserRole()
+        fetchuserRole() 
     },[userprofile])
     return [role,isloading]
 };

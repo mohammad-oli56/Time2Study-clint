@@ -107,15 +107,15 @@ const router = createBrowserRouter([
             },
             {
                 path: '/dashboard/mysession',
-                element:<Private><TutorRoute> <MySession></MySession></TutorRoute></Private>
+                element: <MySession></MySession>
             },
             {
                 path: '/dashboard/upload',
-                element: <Private><TutorRoute><UploadMaterials></UploadMaterials></TutorRoute></Private>
+                element: <UploadMaterials></UploadMaterials>
             },
             {
                 path: '/dashboard/viewmaterials',
-                element: <Private><TutorRoute><ViewMaterials></ViewMaterials></TutorRoute></Private>
+                element: <ViewMaterials></ViewMaterials>
             },
             {
                 path: '/dashboard/upload/:id',

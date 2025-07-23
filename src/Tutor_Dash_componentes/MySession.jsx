@@ -32,25 +32,61 @@ const MySession = () => {
 
   return (
     <div className="min-h-screen w-full bg-gray-100 p-6">
-      <div className="w-full  mx-auto">
-        <h1 className="text-2xl font-semibold mb-6 text-center text-blue-700">My Sessions</h1>
+      <div className="max-w-7xl mx-auto">
+        <h1 className="text-3xl font-bold mb-8 text-center text-blue-700">My Sessions</h1>
 
         {loading && <p className="text-center text-gray-600">Loading sessions...</p>}
         {error && <p className="text-center text-red-500">{error}</p>}
-
         {!loading && sessions.length === 0 && (
           <p className="text-center text-gray-500">No sessions found.</p>
         )}
 
-        <ul className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {sessions.map((session, index) => (
-            <li key={index} className="p-4 bg-white rounded-lg shadow">
-              <h2 className="text-lg font-bold text-gray-800">{session.title || 'Untitled Session'}</h2>
-              <p className="text-sm text-gray-600">Date: {new Date(session.date).toLocaleDateString()}</p>
-              {/* Add other session details here */}
-            </li>
+            <div key={index} className="bg-white rounded-lg shadow p-5 border">
+              <img
+                src={session.image || 'https://via.placeholder.com/300x200'}
+                alt={session.title}
+                className="w-full h-40 object-cover rounded mb-4"
+              />
+              <h2 className="text-xl font-bold text-gray-800 mb-1">{session.title || 'Untitled Session'}</h2>
+              <p className="text-sm text-gray-600 mb-1">
+                <strong>Description:</strong> {session.description || 'N/A'}
+              </p>
+              <p className="text-sm text-gray-600 mb-1">
+                <strong>Duration:</strong> {session.duration} hour(s)
+              </p>
+              <p className="text-sm text-gray-600 mb-1">
+                <strong>Fee:</strong> ${session.fee}
+              </p>
+              <p className="text-sm text-gray-600 mb-1">
+                <strong>Class Start:</strong> {session.classStart}
+              </p>
+              <p className="text-sm text-gray-600 mb-1">
+                <strong>Class End:</strong> {session.classEnd}
+              </p>
+              <p className="text-sm text-gray-600 mb-1">
+                <strong>Uploaded:</strong> {new Date(session.uploadedAt).toLocaleString()}
+              </p>
+              <p className="text-sm text-gray-600 mb-1">
+                <strong>Message:</strong> {session.message || 'None'}
+              </p>
+              {session.material && (
+                <p className="text-sm mt-2">
+                  <strong>Material: </strong>
+                  <a
+                    href={session.material}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-600 underline"
+                  >
+                    View Material
+                  </a>
+                </p>
+              )}
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </div>
   );
