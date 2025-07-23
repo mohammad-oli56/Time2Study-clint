@@ -6,6 +6,8 @@ import Loading from './Loding';
 import { AuthContext } from '../contex/AuthContex';
 import axios from 'axios';
 import { toast } from 'react-toastify';
+import { FcLikePlaceholder } from "react-icons/fc";
+import { FcLike } from "react-icons/fc";
 
 const Details = () => {
   const [role, isloading] = useRole();
@@ -13,7 +15,8 @@ const Details = () => {
   const { userprofile } = useContext(AuthContext);
   const [reviewsList, setReviewsList] = useState([]);
   const [newReview, setNewReview] = useState("");
-  const [reviews, setReviews] = useState([]);
+  const [likes, setLikes] = useState(false);
+  const [totalLikes, setTotalLikes] = useState([]);
 
   const {
     _id,
@@ -22,7 +25,6 @@ const Details = () => {
     title,
     regStart,
     regEnd,
-    rating,
     fee,
     duration,
     description,
@@ -42,21 +44,20 @@ const Details = () => {
     fetchReviews();
   }, [_id]);
 
-
   useEffect(() => {
-    const fetchReviews = async () => {
+    const fetchLikes = async () => {
       try {
-        const res = await axios.get(`${import.meta.env.VITE_SERVER_URL}/reviews/${_id}`);
-        setReviews(res.data);
+        const { data } = await axios.get(`${import.meta.env.VITE_SERVER_URL}/likes/${_id}`);
+        setTotalLikes(data.total);
+        setLikes(data.likes[0]?.status);
       } catch (err) {
-        console.error('Failed to load reviews:', err);
+        console.error("Failed to load likes", err);
       }
     };
-
-    if (_id) {
-      fetchReviews();
+    if (_id && userprofile?.email) {
+      fetchLikes();
     }
-  }, [_id]);
+  }, [_id, userprofile?.email]);
 
   if (isloading) return <Loading />;
 
@@ -80,7 +81,6 @@ const Details = () => {
         toast.warning("Session already booked or something went wrong.");
       }
     } catch (err) {
-      console.error(err);
       toast.error("Failed to book free session.");
     }
   };
@@ -102,23 +102,31 @@ const Details = () => {
         setReviewsList(prev => [...prev, reviewData]);
         setNewReview('');
       }
-    } catch (err) {
-      console.error("Failed to submit review", err);
+    } catch {
       toast.error("Could not submit review");
     }
   };
-  console.log(reviews)
+
+  const handleLike = async () => {
+    setLikes(true);
+    try {
+      await axios.post(`${import.meta.env.VITE_SERVER_URL}/likes`, {
+        sessionId: _id,
+        email: userprofile.email,
+        status: true
+      });
+      toast.success("You liked this session!");
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Already liked or failed");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gray-100 py-10 px-4">
-      {/* Main Card */}
       <div className="max-w-6xl mx-auto bg-white shadow-lg rounded-xl p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Left - Image */}
         <div className="flex justify-center items-center">
           <img src={image} alt="Session" className="w-full max-w-md object-cover rounded-lg" />
         </div>
-
-        {/* Right - Info */}
         <div className="flex flex-col justify-between">
           <div className="space-y-3">
             <h1 className="text-3xl font-bold text-gray-800">{title}</h1>
@@ -126,7 +134,17 @@ const Details = () => {
 
             <div className="text-gray-600 space-y-1 text-sm">
               <p><span className="font-semibold">Tutor:</span> {tutorName}</p>
-              <p><span className="font-semibold">Rating:</span> ⭐ {rating}</p>
+              {role === 'student' && (
+                <button
+                  onClick={handleLike}
+                 disabled={role !== "student" && likes}
+                  className='flex items-center '
+                >
+                  <span className='text-xl mr-2'>{likes ? <p>You like this:</p> : <p>Give like</p>}</span>
+                  {likes ? <FcLike size={25} /> : <FcLikePlaceholder size={25} />}
+                </button>
+              )}
+              <p><span className="font-bold">{totalLikes}</span> Student like this</p>
               <p><span className="font-semibold">Duration:</span> {duration} hours</p>
               <p><span className="font-semibold">Class Time:</span> {classStart} → {classEnd}</p>
               <p><span className="font-semibold">Registration:</span> {regStart} → {regEnd}</p>
@@ -135,7 +153,6 @@ const Details = () => {
             <p className="text-2xl font-bold text-green-600 mt-4">Fee: {fee} ৳</p>
           </div>
 
-          {/* Purchase or Free */}
           <div className="mt-6 space-y-2">
             {fee > 0 ? (
               <>
@@ -164,7 +181,6 @@ const Details = () => {
         </div>
       </div>
 
-      {/* Review List */}
       <div className="max-w-6xl mx-auto mt-10 bg-white shadow-md rounded-xl p-6">
         <h2 className="text-2xl font-bold mb-4 text-gray-800">Student Comments</h2>
         <div className="space-y-4">
@@ -182,27 +198,26 @@ const Details = () => {
         </div>
       </div>
 
-      {/* Submit Review */}
-      {
-        role=== "student" && <div className="max-w-6xl mx-auto mt-6 bg-white shadow-md rounded-xl p-6">
-        <h2 className="text-2xl font-bold mb-4 text-gray-800 text-center">Submit Your Comment </h2>
-        <div className="flex flex-col items-center">
-          <textarea
-            value={newReview}
-            onChange={e => setNewReview(e.target.value)}
-            rows="4"
-            placeholder="Write your review here..."
-            className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none"
-          ></textarea>
-          <button
-            onClick={handleReviewSubmit}
-            className="mt-4 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded"
-          >
-            Submit Review
-          </button>
+      {role === "student" && (
+        <div className="max-w-6xl mx-auto mt-6 bg-white shadow-md rounded-xl p-6">
+          <h2 className="text-2xl font-bold mb-4 text-gray-800 text-center">Submit Your Comment</h2>
+          <div className="flex flex-col items-center">
+            <textarea
+              value={newReview}
+              onChange={e => setNewReview(e.target.value)}
+              rows="4"
+              placeholder="Write your review here..."
+              className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none"
+            ></textarea>
+            <button
+              onClick={handleReviewSubmit}
+              className="mt-4 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded"
+            >
+              Submit Review
+            </button>
+          </div>
         </div>
-      </div>
-      }
+      )}
     </div>
   );
 };

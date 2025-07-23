@@ -23,7 +23,7 @@ const CheckoutForm = ({ fee, orderdata }) => {
           }
         );
         setClientSecret(data?.clientSecret);
-        console.log("🎯 Client Secret received:", data?.clientSecret);
+        // console.log("🎯 Client Secret received:", data?.clientSecret);
       } catch (error) {
         console.error("❌ Error fetching client secret:", error);
       }

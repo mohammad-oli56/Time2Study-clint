@@ -39,7 +39,7 @@ const Purchse = ({ session }) => {
     }, [userprofile]);
 
 
-    console.log("🟨 Live Order Data:", orderdata);
+    // console.log("🟨 Live Order Data:", orderdata);
 
     return (
         <dialog id="my_modal_3" className="modal">
