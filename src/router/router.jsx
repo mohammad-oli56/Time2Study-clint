@@ -139,7 +139,7 @@ const router = createBrowserRouter([
             },
             {
                 path: '/dashboard/viewAllusers',
-                element: <Private><Adminroute><AllUsers></AllUsers></Adminroute></Private>
+                element: <AllUsers></AllUsers>
             },
             {
                 path: '/dashboard/request',
