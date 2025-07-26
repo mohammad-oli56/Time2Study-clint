@@ -134,8 +134,9 @@ const router = createBrowserRouter([
                 loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
             },
             {
-                path: '/dashboard/viewmaterials',
-                element: <Private><Adminroute><AllSessions></AllSessions></Adminroute></Private>
+                path: '/dashboard/admonsession',
+                element: <AllSessions></AllSessions>,
+                  loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
             },
             {
                 path: '/dashboard/viewAllusers',

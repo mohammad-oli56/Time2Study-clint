@@ -68,7 +68,7 @@ const Sidebar = () => {
                             <NavLink to="/dashboard/viewAllusers" className="btn flex items-center gap-2">
                                 <FaUsers /> All Users
                             </NavLink>
-                            <NavLink to="/all-session" className="btn flex items-center gap-2">
+                            <NavLink to="/dashboard/admonsession" className="btn flex items-center gap-2">
                                 <FaChalkboardTeacher /> All Sessions
                             </NavLink>
                             <NavLink to="/dashboard/request" className="btn flex items-center gap-2">
