@@ -31,6 +31,9 @@ const UploadMaterials = () => {
         }
     }, [userprofile]);
 
+    console.log(sessions)
+    const aprobesession = sessions.filter(sess => sess.status ==="approved")
+
     return (
        <div className="p-6 w-full bg-gray-100">
   <h1 className="text-2xl font-semibold mb-4">Upload Materials</h1>
@@ -43,7 +46,7 @@ const UploadMaterials = () => {
     <p className="text-gray-500">No sessions added yet.</p>
   ) : (
     <div className="grid grid-cols-1 gap-4">
-      {sessions.map(sess => (
+      {aprobesession.map(sess => (
         <div
           key={sess._id}
           className="bg-white shadow rounded-lg p-4 flex items-center justify-between space-y-4"

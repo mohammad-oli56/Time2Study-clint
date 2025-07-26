@@ -51,7 +51,7 @@ const CreatSession = () => {
       fee,
       image: imageurl,
       email: userprofile?.email,
-      status: "not-approved"
+      status: "pending"
     };
 
     try {
@@ -60,7 +60,7 @@ const CreatSession = () => {
         sessionData
       );
       console.log("Server response:", response.data);
-     toast.success("Session added successfully!");
+      toast.success("Session added successfully!");
       // form.reset();
     } catch (error) {
       console.error("Error sending data:", error);
@@ -147,11 +147,13 @@ const CreatSession = () => {
             <input
               type="text"
               name="fee"
+              defaultValue={0}
               className="input input-bordered w-full"
-              placeholder="e.g., Free or $20"
-              required
+              placeholder="Default fee 0 after Admin make fee"
+              readOnly // এটিই ব্যবহার করলে value দেখা যাবে কিন্তু edit করা যাবে না
             />
           </div>
+
 
           <div>
             <label className="block font-medium mb-1">Student Review Image (optional)</label>

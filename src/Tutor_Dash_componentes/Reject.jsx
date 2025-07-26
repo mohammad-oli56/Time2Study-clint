@@ -1,15 +1,26 @@
 import axios from 'axios';
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
+import { AuthContext } from '../contex/AuthContex';
 
 const Reject = () => {
+   const { userprofile } = useContext(AuthContext);
   const [allSessions, setAllSessions] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const fetchSessions = async () => {
     try {
-      const res = await axios.get(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`);
+
+      const res = await axios(`${import.meta.env.VITE_SERVER_URL}/my-session`, {
+        params: { email: userprofile?.email }
+      });
+
       setAllSessions(res.data);
-    } catch (err) {
+
+
+    }
+
+
+    catch (err) {
       console.error('Failed to fetch sessions', err);
     } finally {
       setLoading(false);
