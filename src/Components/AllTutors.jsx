@@ -7,7 +7,7 @@ const AllTutors = () => {
   // const {loading}=useContext(AuthContext)
   const [tutors, setTutors] = useState([]);
   const [loading, setLoading] = useState(true);
-
+console.log(tutors)
   useEffect(() => {
     axios.get(`${import.meta.env.VITE_SERVER_URL}/all-users`)
       .then(res => {
