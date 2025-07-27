@@ -1,9 +1,10 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from "../contex/AuthContex";
 import axios from 'axios';
+import { Link } from 'react-router';
 
 const My_Bookings = () => {
-    const [sessions, setSessions] = useState([]); // ✅ empty array initially
+    const [sessions, setSessions] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -42,39 +43,41 @@ const My_Bookings = () => {
                 ) : sessions.length === 0 ? (
                     <p className="text-center text-gray-600">You haven't booked any sessions yet.</p>
                 ) : (
-                    <div className="grid gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                         {sessions.map((booking) => (
-                            <div key={booking._id} className="bg-white p-4 rounded-xl shadow-md">
-                                <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
-                                    <div className="space-y-1">
-                                        <h2 className="text-lg font-medium text-gray-800">
-                                            Tutor: {booking.tutorName || "Unknown"}
+                            <div key={booking._id} className="bg-white rounded-xl shadow-md overflow-hidden flex flex-col">
+                                {/* Image */}
+                                {booking.image && (
+                                    <img
+                                        src={booking.image}
+                                        alt={booking.title}
+                                        className="w-full h-40 object-cover"
+                                    />
+                                )}
+
+                                {/* Card Content */}
+                                <div className="flex flex-col flex-1 p-4 justify-between">
+                                    <div>
+                                        <h2 className="text-lg font-semibold text-gray-800 mb-1">
+                                            Session Title: {booking.title || "Session Title"}
                                         </h2>
-                                        <p className="text-gray-600">
-                                            Subject: {booking.subject || booking.title || "N/A"}
-                                        </p>
-                                        <p className="text-gray-600">
-                                            Date: {booking.date || "Not set"}
-                                        </p>
-                                        <p className="text-gray-600">
-                                            Time: {booking.time || "Not set"}
-                                        </p>
+
+
                                     </div>
-                                    <div className="mt-3 md:mt-0">
-                                        <span
-                                            className={`px-3 py-1 rounded-full text-sm font-medium ${
-                                                booking.status === "Confirmed"
-                                                    ? "bg-green-100 text-green-700"
-                                                    : "bg-yellow-100 text-yellow-700"
-                                            }`}
-                                        >
-                                            {booking.status || "Pending"}
-                                        </span>
+
+                                    {/* Button */}
+                                    <div className="mt-4  text-left">
+                                        <Link to={`/dashboard/details/${booking._id}`}>
+                                            <button className="btn btn-sm btn-outline btn-primary">
+                                                Details
+                                            </button>
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
                         ))}
                     </div>
+
                 )}
             </div>
         </div>

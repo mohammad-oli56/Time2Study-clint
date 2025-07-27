@@ -14,7 +14,7 @@ const Details = () => {
   const sessiondata = useLoaderData();
   const { userprofile } = useContext(AuthContext);
   const [reviewsList, setReviewsList] = useState([]);
-  const [newReview, setNewReview] = useState("");
+  // const [newReview, setNewReview] = useState("");
   const [likes, setLikes] = useState(false);
   const [totalLikes, setTotalLikes] = useState([]);
 
@@ -81,31 +81,32 @@ const Details = () => {
         toast.warning("Session already booked or something went wrong.");
       }
     } catch (err) {
+      console.log(err)
       toast.error("Failed to book free session.");
     }
   };
 
-  const handleReviewSubmit = async () => {
-    if (!newReview.trim()) return;
+  // const handleReviewSubmit = async () => {
+  //   if (!newReview.trim()) return;
 
-    const reviewData = {
-      sessionId: _id,
-      name: userprofile.displayName,
-      email: userprofile.email,
-      comment: newReview
-    };
+  //   const reviewData = {
+  //     sessionId: _id,
+  //     name: userprofile.displayName,
+  //     email: userprofile.email,
+  //     comment: newReview
+  //   };
 
-    try {
-      const { data } = await axios.post(`${import.meta.env.VITE_SERVER_URL}/reviews`, reviewData);
-      if (data.insertedId) {
-        toast.success("Review submitted!");
-        setReviewsList(prev => [...prev, reviewData]);
-        setNewReview('');
-      }
-    } catch {
-      toast.error("Could not submit review");
-    }
-  };
+  //   try {
+  //     const { data } = await axios.post(`${import.meta.env.VITE_SERVER_URL}/reviews`, reviewData);
+  //     if (data.insertedId) {
+  //       toast.success("Review submitted!");
+  //       setReviewsList(prev => [...prev, reviewData]);
+  //       setNewReview('');
+  //     }
+  //   } catch {
+  //     toast.error("Could not submit review");
+  //   }
+  // };
 
   const handleLike = async () => {
     setLikes(true);
@@ -198,7 +199,7 @@ const Details = () => {
         </div>
       </div>
 
-      {role === "student" && (
+      {/* {role === "student" && (
         <div className="max-w-6xl mx-auto mt-6 bg-white shadow-md rounded-xl p-6">
           <h2 className="text-2xl font-bold mb-4 text-gray-800 text-center">Submit Your Comment</h2>
           <div className="flex flex-col items-center">
@@ -217,7 +218,7 @@ const Details = () => {
             </button>
           </div>
         </div>
-      )}
+      )} */}
     </div>
   );
 };

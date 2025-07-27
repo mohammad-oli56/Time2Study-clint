@@ -32,6 +32,7 @@ import BecomeTutorForm from "../User_Dash_components/BecomeTutorForm";
 import AllTutors from "../Components/AllTutors";
 import Session_Request from "../Admin_dash_components/Session_Request";
 import Reject from "../Tutor_Dash_componentes/Reject";
+import StudentDetails from "../User_Dash_components/StudentDetails";
 
 
 const router = createBrowserRouter([
@@ -56,8 +57,8 @@ const router = createBrowserRouter([
                 element: <Private><Details></Details></Private>
             },
             {
-                path:'/tutors',
-                element:<AllTutors></AllTutors>
+                path: '/tutors',
+                element: <AllTutors></AllTutors>
             }
         ]
     },
@@ -96,13 +97,18 @@ const router = createBrowserRouter([
                 element: <My_materials></My_materials>
             },
             {
-                path:'/dashboard/becometutor',
-                element:<BecomeTutorForm></BecomeTutorForm>
+                path: '/dashboard/becometutor',
+                element: <BecomeTutorForm></BecomeTutorForm>
+            },
+            {
+                path: '/dashboard/details/:id',
+                loader: ({ params }) => fetch(`${import.meta.env.VITE_SERVER_URL}/sesstion-byid/${params.id}`),
+                element:<StudentDetails></StudentDetails>
             },
             // --------------- tutor
             {
                 path: '/dashboard/creatsession',
-                element:<CreatSession></CreatSession> 
+                element: <CreatSession></CreatSession>
                 //<Private><TutorRoute></TutorRoute></Private>
             },
             {
@@ -125,7 +131,7 @@ const router = createBrowserRouter([
             },
             {
                 path: '/dashboard/reject',
-                element:<Reject></Reject>
+                element: <Reject></Reject>
             },
             //------------------- admin
             {
@@ -136,7 +142,7 @@ const router = createBrowserRouter([
             {
                 path: '/dashboard/admonsession',
                 element: <AllSessions></AllSessions>,
-                  loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
+                loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
             },
             {
                 path: '/dashboard/viewAllusers',
@@ -147,9 +153,9 @@ const router = createBrowserRouter([
                 element: <Requests></Requests>
             },
             {
-                path:'/dashboard/session-request',
-                element:<Session_Request></Session_Request>,
-                 loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
+                path: '/dashboard/session-request',
+                element: <Session_Request></Session_Request>,
+                loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
             },
             // ------------
             {
