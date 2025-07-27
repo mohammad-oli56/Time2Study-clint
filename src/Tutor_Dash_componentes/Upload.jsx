@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React, { useState } from 'react';
 import { useLoaderData } from 'react-router';
+import { imageUpload } from '../api/utils';
 
 const Upload = () => {
   const data = useLoaderData();
@@ -12,6 +13,13 @@ const Upload = () => {
     const form = e.target;
     const url = form.url.value;
     const text = form.text.value;
+    const reviewImage = form?.image?.files[0];
+
+    const imageurl = await imageUpload(reviewImage);
+    if (!imageurl) {
+      alert("Image upload failed!");
+      return;
+    }
 
     try {
       const response = await axios.put(
@@ -19,6 +27,7 @@ const Upload = () => {
         {
           material: url,
           message: text,
+          images: imageurl  // <-- Use image URL from hosting
         }
       );
 
@@ -54,7 +63,7 @@ const Upload = () => {
 
         <div>
           <label className="block mb-1 text-gray-700 font-medium">
-            Note 
+            Note
           </label>
           <textarea
             name="text"
@@ -62,6 +71,11 @@ const Upload = () => {
             placeholder="Write any note or description..."
             className="w-full px-4 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           ></textarea>
+        </div>
+
+        <div>
+          <label className="block font-medium mb-1">Student Review Image (optional)</label>
+          <input type="file" name="image" className="file-input file-input-bordered w-full" />
         </div>
 
         <button

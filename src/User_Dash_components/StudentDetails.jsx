@@ -10,10 +10,11 @@ const StudentDetails = () => {
     const sessionData = useLoaderData();
     const [reviewsList, setReviewsList] = useState([]);
     const [newReview, setNewReview] = useState('');
-    const [likes, setLikes] = useState(false); // if this user liked
-    const [totalLikes, setTotalLikes] = useState(0); // total likes
-    // console.log(reviewsList)
+    const [likes, setLikes] = useState(false);
+    const [totalLikes, setTotalLikes] = useState(0);
+
     const myreview = reviewsList?.filter(review => review?.email === userprofile?.email);
+
     const {
         classEnd,
         tutorName,
@@ -29,9 +30,9 @@ const StudentDetails = () => {
         material,
         message,
         uploadedAt,
+        images
     } = sessionData;
 
-    // ✅ Fetch like status and total likes
     useEffect(() => {
         const fetchLikeStatus = async () => {
             try {
@@ -49,7 +50,6 @@ const StudentDetails = () => {
         }
     }, [sessionData?._id, userprofile?.email]);
 
-    // ✅ Fetch all reviews for this session
     useEffect(() => {
         const fetchReviews = async () => {
             try {
@@ -65,7 +65,6 @@ const StudentDetails = () => {
         }
     }, [sessionData?._id]);
 
-    // ✅ Submit new review
     const handleReviewSubmit = async () => {
         if (!newReview.trim()) return;
 
@@ -77,10 +76,7 @@ const StudentDetails = () => {
         };
 
         try {
-            const { data } = await axios.post(
-                `${import.meta.env.VITE_SERVER_URL}/reviews`,
-                reviewData
-            );
+            const { data } = await axios.post(`${import.meta.env.VITE_SERVER_URL}/reviews`, reviewData);
             if (data.insertedId) {
                 toast.success('Review submitted!');
                 setReviewsList(prev => [...prev, reviewData]);
@@ -91,7 +87,6 @@ const StudentDetails = () => {
         }
     };
 
-    // ✅ Handle Like
     const handleLike = async () => {
         try {
             const { data } = await axios.post(`${import.meta.env.VITE_SERVER_URL}/likes`, {
@@ -115,11 +110,7 @@ const StudentDetails = () => {
             {/* Session Details */}
             <div className="max-w-6xl mx-auto bg-white rounded-xl shadow-md overflow-hidden flex flex-col md:flex-row">
                 <div className="md:w-1/2 w-full h-64 md:h-auto">
-                    <img
-                        src={image}
-                        alt={title}
-                        className="w-full h-full object-cover object-center"
-                    />
+                    <img src={image} alt={title} className="w-full h-full object-cover object-center" />
                 </div>
 
                 <div className="md:w-1/2 w-full p-6 space-y-4">
@@ -139,11 +130,53 @@ const StudentDetails = () => {
             </div>
 
             {/* Material & Message */}
-            <div className="max-w-6xl mx-auto mt-6 bg-white shadow-md rounded-xl p-6 space-y-2">
+            <div className="max-w-6xl mx-auto mt-6 bg-white shadow-md rounded-xl p-6 space-y-4">
                 <h3 className="text-xl font-semibold text-gray-800">Additional Information</h3>
-                <p><strong>Material:</strong> {material || "Not provided"}</p>
-                <p><strong>Message:</strong> {message || "Not provided"}</p>
-                <p><strong>Uploaded At:</strong> {uploadedAt || "Not provided"}</p>
+
+                <p>
+                    <strong>Material:</strong>{" "}
+                    {material ? (
+                        <a
+                            href={material}
+                            download
+                            className="text-blue-600 underline hover:text-blue-800"
+                        >
+                            ⬇️ Download Material
+                        </a>
+                    ) : (
+                        "Not provided"
+                    )}
+                </p>
+
+                <p>
+                    <strong>Message:</strong> {message || "Not provided"}
+                </p>
+
+                {images ? (
+                    <div className="space-y-2">
+                        <img
+                            src={images}
+                            alt="Uploaded"
+                            className="max-w-xs rounded border border-gray-300"
+                        />
+                        <div>
+                            <a
+                                href={images}
+                                download
+                                className="inline-block bg-green-600 text-white px-4 py-1 rounded hover:bg-green-700"
+                            >
+                                ⬇️ Download Image
+                            </a>
+                        </div>
+                    </div>
+                ) : (
+                    <p><strong>Image:</strong> Not provided</p>
+                )}
+
+                <p>
+                    <strong>Uploaded At:</strong>{" "}
+                    {uploadedAt ? new Date(uploadedAt).toLocaleString() : "Not provided"}
+                </p>
             </div>
 
             {/* Submit Review & Like */}
@@ -164,12 +197,8 @@ const StudentDetails = () => {
                         Submit Review
                     </button>
 
-                    {/* Like Button */}
                     {!likes ? (
-                        <button
-                            onClick={handleLike}
-                            className="flex items-center mt-4"
-                        >
+                        <button onClick={handleLike} className="flex items-center mt-4">
                             <span className="text-xl mr-2">Give Like</span>
                             <FcLikePlaceholder size={25} />
                         </button>
@@ -183,7 +212,6 @@ const StudentDetails = () => {
                     <p className="text-gray-600 mt-1">Total Likes: {totalLikes}</p>
                 </div>
 
-                {/* Display Reviews */}
                 {myreview.length > 0 && (
                     <div className="mt-8 w-full">
                         <h3 className="text-xl font-semibold text-gray-800 mb-4">Your Review</h3>
