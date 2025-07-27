@@ -3,7 +3,9 @@ import React from 'react';
 const Manage = () => {
     return (
         <div>
-            <h1 className='text-center font-bold text-4xl'>How to Manage & Study in Time2study Effectively</h1>
+            <h1 className='text-center font-bold text-4xl'>How to Manage & Study in <span className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent text-5xl font-bold">
+                    Time2Study
+                </span> Effectively</h1>
             <div className='flex flex-1 items-start gap-20'>
                 <div className='flex-1'>
                     <h1 className='font-bold text-5xl text-orange-600 mb-2'>#1</h1>

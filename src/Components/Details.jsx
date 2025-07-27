@@ -14,8 +14,6 @@ const Details = () => {
   const sessiondata = useLoaderData();
   const { userprofile } = useContext(AuthContext);
   const [reviewsList, setReviewsList] = useState([]);
-  // const [newReview, setNewReview] = useState("");
-  const [likes, setLikes] = useState(false);
   const [totalLikes, setTotalLikes] = useState([]);
 
   const {
@@ -49,7 +47,6 @@ const Details = () => {
       try {
         const { data } = await axios.get(`${import.meta.env.VITE_SERVER_URL}/likes/${_id}`);
         setTotalLikes(data.total);
-        setLikes(data.likes[0]?.status);
       } catch (err) {
         console.error("Failed to load likes", err);
       }
@@ -86,42 +83,6 @@ const Details = () => {
     }
   };
 
-  // const handleReviewSubmit = async () => {
-  //   if (!newReview.trim()) return;
-
-  //   const reviewData = {
-  //     sessionId: _id,
-  //     name: userprofile.displayName,
-  //     email: userprofile.email,
-  //     comment: newReview
-  //   };
-
-  //   try {
-  //     const { data } = await axios.post(`${import.meta.env.VITE_SERVER_URL}/reviews`, reviewData);
-  //     if (data.insertedId) {
-  //       toast.success("Review submitted!");
-  //       setReviewsList(prev => [...prev, reviewData]);
-  //       setNewReview('');
-  //     }
-  //   } catch {
-  //     toast.error("Could not submit review");
-  //   }
-  // };
-
-  const handleLike = async () => {
-    setLikes(true);
-    try {
-      await axios.post(`${import.meta.env.VITE_SERVER_URL}/likes`, {
-        sessionId: _id,
-        email: userprofile.email,
-        status: true
-      });
-      toast.success("You liked this session!");
-    } catch (err) {
-      toast.error(err.response?.data?.message || "Already liked or failed");
-    }
-  };
-
   return (
     <div className="min-h-screen bg-gray-100 py-10 px-4">
       <div className="max-w-6xl mx-auto bg-white shadow-lg rounded-xl p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -135,16 +96,6 @@ const Details = () => {
 
             <div className="text-gray-600 space-y-1 text-sm">
               <p><span className="font-semibold">Tutor:</span> {tutorName}</p>
-              {role === 'student' && (
-                <button
-                  onClick={handleLike}
-                 disabled={role !== "student" && likes}
-                  className='flex items-center '
-                >
-                  <span className='text-xl mr-2'>{likes ? <p>You like this:</p> : <p>Give like</p>}</span>
-                  {likes ? <FcLike size={25} /> : <FcLikePlaceholder size={25} />}
-                </button>
-              )}
               <p><span className="font-bold">{totalLikes}</span> Student like this</p>
               <p><span className="font-semibold">Duration:</span> {duration} hours</p>
               <p><span className="font-semibold">Class Time:</span> {classStart} → {classEnd}</p>
@@ -170,13 +121,18 @@ const Details = () => {
                 <Purchse session={sessiondata} />
               </>
             ) : (
-              <button
-                onClick={handleFreeOrder}
-                className="bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 w-full rounded transition"
-                title="Free to book"
-              >
-                Book This Free Session
-              </button>
+              <>
+                <button
+                  onClick={handleFreeOrder}
+                  disabled={role !== 'student'}
+                  className="bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 w-full rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Book This Free Session
+                </button>
+                {role !== 'student' && (
+                  <p className="text-red-500 text-sm mt-1">Only students can book free sessions</p>
+                )}
+              </>
             )}
           </div>
         </div>
@@ -191,34 +147,13 @@ const Details = () => {
             reviewsList.map((review, idx) => (
               <div key={idx} className="bg-gray-100 p-4 rounded">
                 <p className="text-gray-700">
-                  <strong>{review.name}:</strong> {review.comment}
+                  <strong>{review.email}:</strong> {review.comment}
                 </p>
               </div>
             ))
           )}
         </div>
       </div>
-
-      {/* {role === "student" && (
-        <div className="max-w-6xl mx-auto mt-6 bg-white shadow-md rounded-xl p-6">
-          <h2 className="text-2xl font-bold mb-4 text-gray-800 text-center">Submit Your Comment</h2>
-          <div className="flex flex-col items-center">
-            <textarea
-              value={newReview}
-              onChange={e => setNewReview(e.target.value)}
-              rows="4"
-              placeholder="Write your review here..."
-              className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none"
-            ></textarea>
-            <button
-              onClick={handleReviewSubmit}
-              className="mt-4 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded"
-            >
-              Submit Review
-            </button>
-          </div>
-        </div>
-      )} */}
     </div>
   );
 };
