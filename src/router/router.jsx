@@ -72,7 +72,7 @@ const router = createBrowserRouter([
     },
     {
         path: '/dashboard',
-        element: <Dashboardlayout></Dashboardlayout>,
+        element: <Private><Dashboardlayout></Dashboardlayout></Private>,
         children: [
             {
                 path: '/dashboard',
