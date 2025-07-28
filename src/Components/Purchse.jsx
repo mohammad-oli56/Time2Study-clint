@@ -12,11 +12,11 @@ const Purchse = ({ session }) => {
 
     const [orderdata, setOrderdata] = useState({
         // coustomer: {
-           
+
         // },
-         name: '',
-            email: '',
-            image: '',
+        name: '',
+        email: '',
+        image: '',
         sessionId: _id,
         price: fee,
         tutorName,
@@ -29,11 +29,11 @@ const Purchse = ({ session }) => {
             setOrderdata((prev) => ({
                 ...prev,
                 // coustomer: {
-                   
+
                 // }
-                 name: userprofile.displayName,
-                    email: userprofile.email,
-                    image: userprofile.photoURL,
+                name: userprofile.displayName,
+                email: userprofile.email,
+                image: userprofile.photoURL,
             }));
         }
     }, [userprofile]);
@@ -66,7 +66,7 @@ const Purchse = ({ session }) => {
             Confirm & Pay
           </button> */}
                     <Elements stripe={stripePromise}>
-                        <CheckoutForm fee={fee} userprofile={userprofile} orderdata={orderdata}/>
+                        <CheckoutForm fee={fee} userprofile={userprofile} orderdata={orderdata} />
                     </Elements>
                 </div>
             </div>

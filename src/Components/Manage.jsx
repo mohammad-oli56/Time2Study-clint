@@ -16,13 +16,13 @@ const Manage = () => {
                     </p>
                 </div>
                 <div className='flex-1'>
-                    <img className='w-full p-20 h-auto rounded-xl ' src="src/assets/woman_headphones_laptop_collab.jpg.webp" alt="Study Zone" />
+                    <img className='w-full p-20 h-auto rounded-xl ' src="https://i.ibb.co/TMfLr3Px/woman-headphones-laptop-collab-jpg.webp" alt="Study Zone" />
                 </div>
             </div>
 
             <div className='flex flex-1 items-start gap-20'>
                 <div className='flex-1'>
-                    <img className='w-full p-20 h-auto rounded-xl ' src="src/assets/man_glasses_laptop.jpg.webp" alt="Study Zone" />
+                    <img className='w-full p-20 h-auto rounded-xl ' src="https://i.ibb.co/39K4HWkv/man-glasses-laptop-jpg.webp" alt="Study Zone" />
                 </div>
                 <div className='flex-1'>
                     <h1 className='font-bold text-5xl text-orange-600 mb-2'>#2</h1>
@@ -43,14 +43,14 @@ const Manage = () => {
                     </p>
                 </div>
                 <div className='flex-1'>
-                    <img className='w-full p-20 h-auto rounded-xl ' src="src/assets/woman_tablet_smiling_collab.jpg.webp" alt="Study Zone" />
+                    <img className='w-full p-20 h-auto rounded-xl ' src="https://i.ibb.co/r2VvQ151/woman-tablet-smiling-collab-jpg.webp" alt="Study Zone" />
                 </div>
             </div>
 
 
             <div className='flex flex-1 items-start gap-20'>
                 <div className='flex-1'>
-                    <img className='w-full p-20 h-auto rounded-xl ' src="src/assets/woman_daughter_smiling.jpg.webp" alt="Study Zone" />
+                    <img className='w-full p-20 h-auto rounded-xl ' src="https://i.ibb.co/whQKY2vR/woman-daughter-smiling-jpg.webp" alt="Study Zone" />
                 </div>
                 <div className='flex-1'>
                     <h1 className='font-bold text-5xl text-orange-600 mb-2'>#4</h1>

@@ -76,9 +76,9 @@ const router = createBrowserRouter([
         element: <Private><Dashboardlayout></Dashboardlayout></Private>,
         children: [
             {
-                path: '/dashboard/profile',
+                path: '',
                 index: true,
-                Component: First,
+               element:<First></First>,
             },
             // ------------student
             {
@@ -137,25 +137,25 @@ const router = createBrowserRouter([
             //------------------- admin
             {
                 path: '/dashboard/viewAllmaterials',
-                element: <Private><Adminroute><All_materials></All_materials></Adminroute></Private>,
+                element: <Adminroute><All_materials></All_materials></Adminroute>,
                 loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
             },
             {
                 path: '/dashboard/admonsession',
-                element: <AllSessions></AllSessions>,
+                element: <Adminroute><AllSessions></AllSessions></Adminroute>,
                 loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
             },
             {
                 path: '/dashboard/viewAllusers',
-                element: <AllUsers></AllUsers>
+                element: <Adminroute><AllUsers></AllUsers></Adminroute>
             },
             {
                 path: '/dashboard/request',
-                element: <Requests></Requests>
+                element: <Adminroute><Requests></Requests></Adminroute>
             },
             {
                 path: '/dashboard/session-request',
-                element: <Session_Request></Session_Request>,
+                element: <Adminroute><Session_Request></Session_Request></Adminroute>,
                 loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
             },
             // ------------

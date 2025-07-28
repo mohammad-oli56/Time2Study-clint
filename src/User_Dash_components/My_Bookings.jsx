@@ -10,6 +10,8 @@ const My_Bookings = () => {
 
     const { userprofile } = useContext(AuthContext);
 
+    console.log(sessions)
+
     useEffect(() => {
         const fetchSessions = async () => {
             try {

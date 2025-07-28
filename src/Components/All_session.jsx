@@ -11,15 +11,22 @@ const All_session = () => {
 
   const itemsPerPage = 8;
 
-  // Total number of pages
-  const totalPages = Math.ceil(count / itemsPerPage);
-  const pages = [...Array(totalPages).keys()].map(n => n + 1);
+  // ✅ Safe totalPages calculation
+  const totalPages = Math.max(1, Math.ceil(Number(count) / itemsPerPage));
+
+  // ✅ Safe array generation
+  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   // Fetch session count
   useEffect(() => {
     const fetchCount = async () => {
-      const { data } = await axios.get(`${import.meta.env.VITE_SERVER_URL}/approvedsessioncount`);
-      setCount(data.count); // ✅ Must be { count: number }
+      try {
+        const { data } = await axios.get(`${import.meta.env.VITE_SERVER_URL}/approvedsessioncount`);
+        setCount(Number(data.count) || 0); // ensure number
+      } catch (error) {
+        console.error("Error fetching session count", error);
+        setCount(0);
+      }
     };
 
     fetchCount();
@@ -31,9 +38,10 @@ const All_session = () => {
       setLoading(true);
       try {
         const res = await axios.get(`${import.meta.env.VITE_SERVER_URL}/sessions-approved?page=${currentPage}&limit=${itemsPerPage}`);
-        setSessions(res.data);
+        setSessions(Array.isArray(res.data) ? res.data : []);
       } catch (err) {
         console.error('Failed to fetch sessions', err);
+        setSessions([]);
       } finally {
         setLoading(false);
       }
@@ -42,7 +50,7 @@ const All_session = () => {
     fetchSessions();
   }, [currentPage]);
 
-  if (loading) return <Loading></Loading>
+  if (loading) return <Loading />;
 
   return (
     <div>

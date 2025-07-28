@@ -10,9 +10,6 @@ const Navbae_2 = () => {
   const [userr, setUserr] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Find owner details from DB by email
-  const owner = userr.find(user => userprofile?.email === user.email);
-
   useEffect(() => {
     axios
       .get(`${import.meta.env.VITE_SERVER_URL}/all-userss`)
@@ -25,8 +22,12 @@ const Navbae_2 = () => {
         setLoading(false);
       });
   }, []);
- 
-  if(loading)return <Loading></Loading>
+
+  if (loading) return <Loading />;
+
+  const owner = Array.isArray(userr)
+    ? userr.find(user => userprofile?.email === user.email)
+    : null;
 
   return (
     <div className="navbar bg-cyan-50 sticky top-0 z-50 shadow-sm">
@@ -51,7 +52,7 @@ const Navbae_2 = () => {
 
         {/* Logo */}
         <div className="flex items-center mb-3">
-          <img className="w-6 h-6" src="src/assets/back2study_logo.jpeg" alt="Logo" />
+          <img className="w-6 h-6" src="/src/assets/back2study_logo.jpeg" alt="Logo" />
           <h1 className="hidden sm:inline font-bold text-2xl ml-2">Time2Study</h1>
         </div>
       </div>
@@ -75,9 +76,7 @@ const Navbae_2 = () => {
               <div className="btn btn-ghost btn-circle avatar">
                 <div className="w-10 h-10 rounded-full overflow-hidden ring ring-blue-500 ring-offset-base-100 ring-offset-2">
                   <img
-                    src={
-                      owner?.image || userprofile?.photoURL || 'https://via.placeholder.com/40'
-                    }
+                    src={owner?.image || userprofile?.photoURL || 'https://via.placeholder.com/40'}
                     alt="user"
                     className="object-cover w-full h-full"
                   />

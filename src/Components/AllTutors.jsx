@@ -7,17 +7,26 @@ const AllTutors = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios
-      .get(`${import.meta.env.VITE_SERVER_URL}/all-userss`)
-      .then(res => {
+  axios
+    .get(`${import.meta.env.VITE_SERVER_URL}/all-userss`)
+    .then(res => {
+      // Check if data is array
+      if (Array.isArray(res.data)) {
         setTutors(res.data);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error(err);
-        setLoading(false);
-      });
-  }, []);
+      } else if (Array.isArray(res.data.users)) {
+        setTutors(res.data.users);
+      } else {
+        console.error("Expected array but got:", res.data);
+        setTutors([]); // fallback to empty array
+      }
+      setLoading(false);
+    })
+    .catch(err => {
+      console.error("Error fetching tutors:", err);
+      setTutors([]); // fallback
+      setLoading(false);
+    });
+}, []);
 
   const onlyTutors = tutors.filter(
     tutor => tutor.role === 'tutor' && tutor.status === 'verified'

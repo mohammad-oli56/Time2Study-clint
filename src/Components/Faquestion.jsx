@@ -40,7 +40,7 @@ const Faquestion = () => {
           
             <div className="flex justify-between gap-20 items-center">
                 <div className="flex-1">
-                    <img src="src/assets/FAQtest2-927x1024.png.webp" alt="" />
+                    <img src="https://i.ibb.co/WpBRFLmY/FAQtest2-927x1024-png.webp" alt="" />
                 </div>
                 <div className="flex-1">
                       <h2 className="text-3xl font-bold text-center mb-8 text-gray-800">Frequently Asked Questions</h2>
