@@ -39,8 +39,8 @@ const Sidebar = () => {
                             </NavLink>
                         </div>
                     }
-                    {/* role==='tutor'&&  */}
-                    {
+                    {/*   */}
+                    {role==='tutor'&&
                         <div>
                             <h1 className="text-center font-semibold text-gray-600 mt-4 mb-2">Tutor Dashboard</h1>
                             <NavLink to="/dashboard/creatsession" className="btn flex items-center gap-2">
@@ -61,8 +61,8 @@ const Sidebar = () => {
 
                         </div>
                     }
-                    {/* role==='admin'&&  */}
-                    {
+                    {/*   */}
+                    {role==='admin'&&
                         <div>
                             <h1 className="text-center font-semibold text-gray-600 mt-4 mb-2">Admin Dashboard</h1>
                             <NavLink to="/dashboard/viewAllusers" className="btn flex items-center gap-2">

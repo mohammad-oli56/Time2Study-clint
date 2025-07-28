@@ -31,7 +31,7 @@ const ViewMaterials = () => {
   }, [userprofile]);
 
   // Filter sessions that have material link
-  const materialSessions = sessions.filter(session => session.material);
+  const materialSessions = sessions?.filter(session => session?.material);
 
   if (loading) return <Loading />;
   if (error) return <p className="text-red-500 text-center">{error}</p>;
@@ -40,11 +40,11 @@ const ViewMaterials = () => {
     <div className="max-w-7xl mx-auto px-4 py-10">
       <h2 className="text-3xl font-bold text-center mb-8">Your Uploaded Materials</h2>
 
-      {materialSessions.length === 0 ? (
+      {materialSessions?.length === 0 ? (
         <p className="text-center text-gray-500">No materials found.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {materialSessions.map(session => (
+          {materialSessions?.map(session => (
             <div key={session._id} className="bg-white shadow-md rounded-lg p-5 border">
               <img src={session.image} alt={session.title} className="w-full h-40 object-cover rounded mb-3" />
               <h3 className="text-xl font-semibold mb-2">{session.title}</h3>

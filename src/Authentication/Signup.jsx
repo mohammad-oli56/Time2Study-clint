@@ -1,17 +1,14 @@
 import React, { useState, useContext } from "react";
-import { useNavigate, useLocation, Link } from "react-router";
+import { useNavigate, useLocation, Link } from "react-router"; // ✅ FIXED
 import { AuthContext } from "../contex/AuthContex";
 import { toast } from "react-toastify";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import logo from "../assets/back2study_logo.jpeg";
 import backgroundImage from "../assets/back-to-school-vector.jpg";
-// import { updateProfile } from "firebase/auth";
-import { seveUserinDb } from "../api/utils";
-// import { updateProfile } from "firebase/auth"; // ✅ If using Firebase
+import { imageUpload, seveUserinDb } from "../api/utils";
 
 const Signup = () => {
   const { signup, google } = useContext(AuthContext);
-
   const [showPass, setShowPass] = useState(false);
   const [showConfirmPass, setShowConfirmPass] = useState(false);
 
@@ -19,35 +16,22 @@ const Signup = () => {
   const location = useLocation();
   const from = location?.state?.from || "/";
 
-
   const handelgoogle = async () => {
-    google()
-      .then(async (result) => {
-
-        // const credential = GoogleAuthProvider.credentialFromResult(result);
-        // const token = credential.accessToken;
-
-
-        // The signed-in user info.
-        const user = result.user;
-        console.log(user)
-        const userData = {
-          name: user?.displayName,
-          email: user?.email,
-          image: user?.photoURL,
-        };
-
-        await seveUserinDb(userData);
-
-        toast.success("Sign in with Google successful!");
-        navigate(from);
-
-
-      }).catch((error) => {
-        // Handle Errors here.
-        console.log(error)
-        // ...
-      });
+    try {
+      const result = await google();
+      const user = result.user;
+      const userData = {
+        name: user?.displayName,
+        email: user?.email,
+        image: user?.photoURL,
+      };
+      await seveUserinDb(userData);
+      toast.success("Signed in with Google!");
+      navigate(from);
+    } catch (error) {
+      console.error(error);
+      toast.error("Google Sign-In failed.");
+    }
   };
 
   const handleSignup = async (e) => {
@@ -55,50 +39,50 @@ const Signup = () => {
     const form = e.target;
     const formData = new FormData(form);
     const obj = Object.fromEntries(formData.entries());
-    const { email, password, }=obj
-    console.log(obj)
+    const { username, email, password, confirmPassword } = obj;
+    const reviewImage = form?.image?.files[0];
 
-
+    // ✅ Password Validation
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
     if (!passwordRegex.test(password)) {
-      toast.error("Password must contain at least 6 characters, including uppercase, lowercase, and a number.", {
-        position: "top-right",
-        autoClose: 5000,
-        theme: "light",
-      });
+      toast.error(
+        "Password must contain at least 6 characters, including uppercase, lowercase, and a number."
+      );
       return;
     }
 
+    // ✅ Confirm Password Validation
+    if (password !== confirmPassword) {
+      toast.error("Passwords do not match.");
+      return;
+    }
 
+    // ✅ Image Upload
+    const imageurl = await imageUpload(reviewImage);
+    if (!imageurl) {
+      toast.error("Image upload failed!");
+      return;
+    }
 
-    signup(email, password)
-      .then(async (userCredential) => {
-        // Signed in 
-        const user = userCredential.user;
-        console.log(user)
-        const userData = {
-          name:obj?.username,
-          email: user?.email,
-          image:obj?. profile?.name,
-        };
+    // ✅ Firebase Signup
+    try {
+      const userCredential = await signup(email, password);
+      const user = userCredential.user;
 
-        await seveUserinDb(userData);
-        toast.success('Signed up successfully', {
-          position: "top-right",
-          autoClose: 5000,
-          theme: "light",
-        });
-        navigate('/');
-        // ...
-      })
-      .catch((error) => {
-        const errorCode = error.code;
-        const errorMessage = error.message;
-        console.log(errorCode, errorMessage)
-      });
+      const userData = {
+        name: username,
+        email: user.email,
+        image: imageurl,
+      };
 
+      await seveUserinDb(userData);
 
-
+      toast.success("Signed up successfully!");
+      navigate("/");
+    } catch (error) {
+      console.error("Signup error:", error);
+      toast.error("Signup failed. Try again.");
+    }
   };
 
   return (
@@ -125,73 +109,52 @@ const Signup = () => {
           <form onSubmit={handleSignup} className="space-y-5">
             {/* Username */}
             <div>
-              <label
-                htmlFor="username"
-                className="block mb-1 text-sm font-medium text-gray-600"
-              >
+              <label htmlFor="username" className="block mb-1 text-sm font-medium text-gray-600">
                 Username
               </label>
               <input
                 type="text"
                 id="username"
                 name="username"
-                placeholder="Enter your username"
                 required
-                className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500"
+                placeholder="Enter your name"
+                className="w-full px-4 py-2 border rounded-md"
               />
             </div>
 
             {/* Profile Image */}
             <div>
-              <label
-                htmlFor="profile"
-                className="block mb-1 text-sm font-medium text-gray-600"
-              >
-                Profile Image
-              </label>
-              <input
-                type="file"
-                id="profile"
-                name="profile"
-                accept="image/*"
-                required
-                className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500"
-              />
+              <label className="block font-medium mb-1">Profile Image</label>
+              <input type="file" name="image" className="file-input file-input-bordered w-full" />
             </div>
 
             {/* Email */}
             <div>
-              <label
-                htmlFor="email"
-                className="block mb-1 text-sm font-medium text-gray-600"
-              >
+              <label htmlFor="email" className="block mb-1 text-sm font-medium text-gray-600">
                 Email
               </label>
               <input
                 type="email"
                 id="email"
                 name="email"
-                placeholder="Enter your email"
                 required
-                className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500"
+                placeholder="Enter your email"
+                className="w-full px-4 py-2 border rounded-md"
               />
             </div>
 
             {/* Password */}
             <div className="relative">
-              <label
-                htmlFor="password"
-                className="block mb-1 text-sm font-medium text-gray-600"
-              >
+              <label htmlFor="password" className="block mb-1 text-sm font-medium text-gray-600">
                 Password
               </label>
               <input
                 type={showPass ? "text" : "password"}
                 id="password"
                 name="password"
-                placeholder="Enter your password"
                 required
-                className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500"
+                placeholder="Enter your password"
+                className="w-full px-4 py-2 border rounded-md"
               />
               <span
                 onClick={() => setShowPass(!showPass)}
@@ -203,19 +166,16 @@ const Signup = () => {
 
             {/* Confirm Password */}
             <div className="relative">
-              <label
-                htmlFor="confirmPassword"
-                className="block mb-1 text-sm font-medium text-gray-600"
-              >
+              <label htmlFor="confirmPassword" className="block mb-1 text-sm font-medium text-gray-600">
                 Confirm Password
               </label>
               <input
                 type={showConfirmPass ? "text" : "password"}
                 id="confirmPassword"
                 name="confirmPassword"
-                placeholder="Confirm your password"
                 required
-                className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500"
+                placeholder="Confirm your password"
+                className="w-full px-4 py-2 border rounded-md"
               />
               <span
                 onClick={() => setShowConfirmPass(!showConfirmPass)}

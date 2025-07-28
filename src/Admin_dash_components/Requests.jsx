@@ -56,7 +56,7 @@ const Requests = () => {
       }
     }
   };
-console.log(requestedUsers)
+// console.log(requestedUsers)
 
 
 const handleApproved = async (_id) => {

@@ -1,27 +1,46 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../contex/AuthContex';
 import { FaEdit } from 'react-icons/fa';
 import useRole from '../hook/useRole';
 import Loading from '../Components/Loding';
+import axios from 'axios';
 
 const First = () => {
   const { userprofile } = useContext(AuthContext);
   const [role, isloading] = useRole();
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(userprofile?.displayName || '');
+   const [userr, setUserr] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const owner = userr.find(user => userprofile?.email === user.email); 
+
+  useEffect(() => {
+    axios
+      .get(`${import.meta.env.VITE_SERVER_URL}/all-userss`)
+      .then(res => {
+        setUserr(res.data);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error(err);
+        setLoading(false);
+      });
+  }, []);
 
   const handleNameUpdate = () => {
     // This is a mock – handle saving logic if needed
     setEditing(false);
   };
   if(isloading)return <Loading></Loading>
+  if(loading)return <Loading></Loading>
 
   return (
     <div className="w-full flex justify-center my-16 px-4">
       <div className="w-full max-w-2xl bg-gray-100 shadow-2xl rounded-xl p-8">
         <div className="flex flex-col items-center">
           <img
-            src={userprofile?.photoURL || 'https://via.placeholder.com/150'}
+            src={owner?.image || userprofile?.photoURL  || 'https://via.placeholder.com/150'}
             alt="User"
             className="w-32 h-32 rounded-full object-cover mb-4 border-4 border-blue-500"
           />
