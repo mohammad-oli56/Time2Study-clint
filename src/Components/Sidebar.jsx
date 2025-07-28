@@ -89,10 +89,10 @@ const Sidebar = () => {
                 <hr className="border border-gray-300 border-dashed my-3" />
 
                 <div className="flex flex-col gap-2">
-                    <NavLink to="/" className="btn flex items-center gap-2">
-                        <FaHome /> Home
+                    <NavLink to="/dashboard/profile" className="btn flex items-center gap-2">
+                        <FaHome /> Prifile
                     </NavLink>
-                    <NavLink to="/" className="btn flex items-center gap-2">
+                    <NavLink to="/dashboard/help" className="btn flex items-center gap-2">
                         <FaRegQuestionCircle /> Help Center
                     </NavLink>
                 </div>

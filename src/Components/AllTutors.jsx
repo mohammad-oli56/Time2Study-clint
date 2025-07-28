@@ -9,7 +9,7 @@ const AllTutors = () => {
   const [loading, setLoading] = useState(true);
 console.log(tutors)
   useEffect(() => {
-    axios.get(`${import.meta.env.VITE_SERVER_URL}/all-users`)
+    axios.get(`${import.meta.env.VITE_SERVER_URL}/all-userss`)
       .then(res => {
         setTutors(res.data);
         setLoading(false);

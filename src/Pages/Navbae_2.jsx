@@ -23,7 +23,7 @@ const Navbae_2 = () => {
                                 <label htmlFor="my-drawer" aria-label="close sidebar" className="drawer-overlay"></label>
                                 <ul className="menu bg-base-200 text-base-content min-h-full w-80 p-4 ">
                                     <NavLink to="/" className="btn">Home</NavLink>
-                                    <NavLink to="/" className="btn">Explore All</NavLink>
+                                    <NavLink to="/all-session" className="btn">Explore All</NavLink>
                                     <NavLink to="/" className="btn">Help Center</NavLink>
                                 </ul>
                             </div>
@@ -46,7 +46,7 @@ const Navbae_2 = () => {
                 <div className="navbar-center hidden lg:flex">
                     <ul className="menu menu-horizontal px-1 space-x-4">
                         <NavLink to="/" className="btn">Home</NavLink>
-                        <NavLink to="/" className="btn">Explore All</NavLink>
+                        <NavLink to="/all-session" className="btn">Explore All</NavLink>
 
                      
 

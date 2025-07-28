@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import CardsComponents from '../Pages/CardsComponents';
 import axios from 'axios';
+import Loading from './Loding';
 
 const All_session = () => {
   const [sessions, setSessions] = useState([]);
@@ -41,7 +42,7 @@ const All_session = () => {
     fetchSessions();
   }, [currentPage]);
 
-  if (loading) return <p className="text-center mt-10">Loading...</p>;
+  if (loading) return <Loading></Loading>
 
   return (
     <div>

@@ -33,6 +33,7 @@ import AllTutors from "../Components/AllTutors";
 import Session_Request from "../Admin_dash_components/Session_Request";
 import Reject from "../Tutor_Dash_componentes/Reject";
 import StudentDetails from "../User_Dash_components/StudentDetails";
+import Helpcenter from "../Components/Helpcenter";
 
 
 const router = createBrowserRouter([
@@ -54,7 +55,7 @@ const router = createBrowserRouter([
             {
                 path: '/details/:id',
                 loader: ({ params }) => fetch(`${import.meta.env.VITE_SERVER_URL}/sesstion-byid/${params.id}`),
-                element: <Private><Details></Details></Private>
+                element: <Details></Details>
             },
             {
                 path: '/tutors',
@@ -75,7 +76,7 @@ const router = createBrowserRouter([
         element: <Private><Dashboardlayout></Dashboardlayout></Private>,
         children: [
             {
-                path: '/dashboard',
+                path: '/dashboard/profile',
                 index: true,
                 Component: First,
             },
@@ -158,9 +159,10 @@ const router = createBrowserRouter([
                 loader: () => fetch(`${import.meta.env.VITE_SERVER_URL}/sessions-allget`)
             },
             // ------------
-            {
-                path: '/dashboard/profile'
-            }
+           {
+            path:'/dashboard/help',
+            element:<Helpcenter></Helpcenter>
+           }
         ]
     }
 ]);
