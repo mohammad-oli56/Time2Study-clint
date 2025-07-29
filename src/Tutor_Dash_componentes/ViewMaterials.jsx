@@ -46,7 +46,7 @@ const ViewMaterials = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {materialSessions?.map(session => (
             <div key={session._id} className="bg-white shadow-md rounded-lg p-5 border">
-              <img src={session.image} alt={session.title} className="w-full h-40 object-cover rounded mb-3" />
+              <img src={session.images} alt={session.title} className="w-full h-40 object-cover rounded mb-3" />
               <h3 className="text-xl font-semibold mb-2">{session.title}</h3>
               <p className="text-sm text-gray-700 mb-1"><strong>Message:</strong> {session.message || 'N/A'}</p>
               <p className="text-sm text-gray-700 mb-1"><strong>Uploaded At:</strong> {new Date(session.uploadedAt).toLocaleString()}</p>

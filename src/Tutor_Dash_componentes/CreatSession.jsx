@@ -22,6 +22,7 @@ const CreatSession = () => {
     const classEnd = form?.classEnd?.value;
     const duration = form?.duration?.value;
     const feeRaw = form?.fee?.value;
+    const rating = form?.rating?.value
     const reviewImage = form?.image?.files[0];
 
     const imageurl = await imageUpload(reviewImage);
@@ -48,6 +49,7 @@ const CreatSession = () => {
       classStart,
       classEnd,
       duration,
+      rating,
       fee,
       image: imageurl,
       email: userprofile?.email,
@@ -61,7 +63,7 @@ const CreatSession = () => {
       );
       console.log("Server response:", response.data);
       toast.success("Session added successfully!");
-      // form.reset();
+      form.reset();
     } catch (error) {
       console.error("Error sending data:", error);
       alert("Failed to add session");

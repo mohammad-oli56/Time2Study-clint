@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import Swal from 'sweetalert2';
+import Loading from '../Components/Loding';
 
 const Requests = () => {
   const { userprofile } = useContext(AuthContext);
@@ -21,7 +22,7 @@ const Requests = () => {
     },
   });
 
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading) return <Loading />;
 
   const requestedUsers = users.filter(user => user.status === 'requested');
 
@@ -52,34 +53,31 @@ const Requests = () => {
           toast.warning('No change made.');
         }
       } catch (err) {
-        toast.error(err,'Failed to reject request.');
+        toast.error('Failed to reject request.');
+        console.error(err);
       }
     }
   };
-// console.log(requestedUsers)
 
+  const handleApproved = async (_id) => {
+    try {
+      const res = await axios.patch(
+        `${import.meta.env.VITE_SERVER_URL}/users-aproved/${_id}`,
+        { role: 'tutor', status: 'verified' }
+      );
 
-const handleApproved = async (_id) => {
-  try {
-    const res = await axios.patch(
-      `${import.meta.env.VITE_SERVER_URL}/users-aproved/${_id}`,
-      { role: 'tutor', status: 'verified' }
-    );
-
-    if (res.data.modifiedCount > 0) {
-      toast.success("Tutor approved.");
-      modalRef.current.close();
-      refetch();
-    } else {
-      toast.warning("No changes made.");
+      if (res.data.modifiedCount > 0) {
+        toast.success('Tutor approved.');
+        modalRef.current.close();
+        refetch();
+      } else {
+        toast.warning('No changes made.');
+      }
+    } catch (err) {
+      toast.error('Failed to approve tutor.');
+      console.error(err);
     }
-  } catch (err) {
-    console.error(err);
-    toast.error("Failed to approve tutor.");
-  }
-};
-
-
+  };
 
   return (
     <div className="p-6">
@@ -102,7 +100,9 @@ const handleApproved = async (_id) => {
               <p>Note: {user.professionalNote}</p>
 
               <div className="mt-4 flex gap-3">
-                <button onClick={()=>handleApproved(user._id)} className="btn btn-success btn-sm">Approve</button>
+                <button onClick={() => handleApproved(user._id)} className="btn btn-success btn-sm">
+                  Approve
+                </button>
                 <button
                   className="btn btn-warning btn-sm"
                   onClick={() => {

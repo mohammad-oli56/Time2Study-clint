@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useStripe, useElements, CardElement } from '@stripe/react-stripe-js';
 import { BeatLoader } from "react-spinners";
 import axios from 'axios';
+import { toast } from 'react-toastify';
+import { useNavigate } from 'react-router';
 
 const CheckoutForm = ({ fee, orderdata }) => {
   const stripe = useStripe();
@@ -9,6 +11,8 @@ const CheckoutForm = ({ fee, orderdata }) => {
   const [cardError, setCardError] = useState(null);
   const [processing, setProcessing] = useState(false);
   const [clientSecret, setClientSecret] = useState('');
+
+  const navigate = useNavigate()
 
   const { coustomer } = orderdata || {};
 
@@ -84,11 +88,27 @@ const CheckoutForm = ({ fee, orderdata }) => {
 
         
     // 
-    if(paymentIntent?.status ==='succeeded'){
-        orderdata.transectionId = paymentIntent?.id
-        const { data } = await axios.post(`${import.meta.env.VITE_SERVER_URL}/order`,orderdata)
-        console.log(data)
+   if (paymentIntent?.status === 'succeeded') {
+  try {
+    orderdata.transactionId = paymentIntent?.id;
+
+    const { data } = await axios.post(
+      `${import.meta.env.VITE_SERVER_URL}/order`,
+      orderdata
+    );
+
+    if (data?.acknowledged) {
+      toast.success("Payment successful and order placed!");
+      navigate('/dashboard/mybookings')
+    } else {
+      toast.error("Order failed to save!");
     }
+  } catch (error) {
+    console.error("Error while placing order:", error);
+    toast.error("Something went wrong while placing the order.");
+  }
+}
+
 
     setProcessing(false);
   };

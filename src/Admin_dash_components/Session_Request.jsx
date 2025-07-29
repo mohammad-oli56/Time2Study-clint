@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
+import Loading from '../Components/Loding';
 
 const Session_Request = () => {
   const [allSessions, setAllSessions] = useState([]);
@@ -56,7 +57,7 @@ const Session_Request = () => {
     (item) => item.status === 'not-approved' || item.status === 'pending'
   );
 
-  if (loading) return <p className="text-center mt-10">Loading...</p>;
+  if (loading) return <Loading></Loading>
 
   return (
     <div className="max-w-7xl mx-auto px-4 mt-10">

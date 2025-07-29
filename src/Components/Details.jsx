@@ -1,13 +1,11 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { useLoaderData } from 'react-router';
+import { useLoaderData, useNavigate } from 'react-router';
 import Purchse from './Purchse';
 import useRole from '../hook/useRole';
 import Loading from './Loding';
 import { AuthContext } from '../contex/AuthContex';
 import axios from 'axios';
 import { toast } from 'react-toastify';
-import { FcLikePlaceholder } from "react-icons/fc";
-import { FcLike } from "react-icons/fc";
 
 const Details = () => {
   const [role, isloading] = useRole();
@@ -15,6 +13,8 @@ const Details = () => {
   const { userprofile } = useContext(AuthContext);
   const [reviewsList, setReviewsList] = useState([]);
   const [totalLikes, setTotalLikes] = useState([]);
+
+  const navigate = useNavigate()
 
   const {
     _id,
@@ -27,7 +27,8 @@ const Details = () => {
     duration,
     description,
     classStart,
-    image
+    image,
+    rating
   } = sessiondata;
 
   useEffect(() => {
@@ -74,6 +75,7 @@ const Details = () => {
       const { data } = await axios.post(`${import.meta.env.VITE_SERVER_URL}/order`, orderData);
       if (data.insertedId) {
         toast.success("Free session booked successfully!");
+        navigate('/dashboard/mybookings')
       } else {
         toast.warning("Session already booked or something went wrong.");
       }
@@ -89,6 +91,7 @@ const Details = () => {
         <div className="flex justify-center items-center">
           <img src={image} alt="Session" className="w-full max-w-md object-cover rounded-lg" />
         </div>
+
         <div className="flex flex-col justify-between">
           <div className="space-y-3">
             <h1 className="text-3xl font-bold text-gray-800">{title}</h1>
@@ -97,6 +100,19 @@ const Details = () => {
             <div className="text-gray-600 space-y-1 text-sm">
               <p><span className="font-semibold">Tutor:</span> {tutorName}</p>
               <p><span className="font-bold">{totalLikes}</span> Student like this</p>
+              <p>
+                <span className="font-semibold">Rating:</span>{" "}
+                {rating ? (
+                  <span className="ml-1">
+                    {[...Array(5)].map((_, i) => (
+                      <span key={i}>{i < Math.round(rating) ? '⭐' : '☆'}</span>
+                    ))}
+                    <span className="ml-2 text-gray-500 text-xs">({rating} / 5)</span>
+                  </span>
+                ) : (
+                  'Not rated yet'
+                )}
+              </p>
               <p><span className="font-semibold">Duration:</span> {duration} hours</p>
               <p><span className="font-semibold">Class Time:</span> {classStart} → {classEnd}</p>
               <p><span className="font-semibold">Registration:</span> {regStart} → {regEnd}</p>

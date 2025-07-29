@@ -21,6 +21,7 @@ const Purchse = ({ session }) => {
         price: fee,
         tutorName,
         title,
+        buy : 'flase'
     });
 
     // Update user info in orderdata when userprofile changes

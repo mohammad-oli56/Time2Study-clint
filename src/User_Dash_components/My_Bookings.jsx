@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from "../contex/AuthContex";
 import axios from 'axios';
 import { Link } from 'react-router';
+import Loading from '../Components/Loding';
 
 const My_Bookings = () => {
     const [sessions, setSessions] = useState([]);
@@ -39,7 +40,7 @@ const My_Bookings = () => {
                 </h1>
 
                 {loading ? (
-                    <p className="text-center text-gray-500">Loading sessions...</p>
+                    <p className="text-center text-gray-500"><Loading></Loading></p>
                 ) : error ? (
                     <p className="text-center text-red-500">Error: {error}</p>
                 ) : sessions.length === 0 ? (
