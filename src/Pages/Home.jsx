@@ -10,7 +10,7 @@ import Loading from '../Components/Loding';
 const Home = () => {
   const [allSessions, setAllSessions] = useState([]);
   const [loading, setLoading] = useState(true);
-console.log(allSessions)
+  console.log(allSessions)
   useEffect(() => {
     const fetchSessions = async () => {
       try {
@@ -39,7 +39,7 @@ console.log(allSessions)
     ? allSessions.filter(item => item.status === 'approved')
     : [];
 
- if (loading) return <Loading />;
+  if (loading) return <Loading />;
 
   return (
     <div>

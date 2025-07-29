@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../contex/AuthContex';
 import axios from 'axios';
 import { Link } from 'react-router'; // ✅ fixed import path
+import Loading from '../Components/Loding';
 
 const UploadMaterials = () => {
   const { userprofile } = useContext(AuthContext);
@@ -38,7 +39,7 @@ const UploadMaterials = () => {
       <h1 className="text-2xl font-semibold mb-6 text-center text-gray-800">Upload Study Materials</h1>
 
       {loading ? (
-        <p className="text-center text-gray-600">Loading sessions...</p>
+        <p className="text-center text-gray-600"><Loading></Loading></p>
       ) : error ? (
         <p className="text-center text-red-500">{error}</p>
       ) : approvedSessions.length === 0 ? (

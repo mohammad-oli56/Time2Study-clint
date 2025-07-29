@@ -1,6 +1,7 @@
 import React from 'react';
 import useRole from '../hook/useRole';
 import { Navigate } from 'react-router';
+import Loading from '../Components/Loding';
 
 const CoustomerRoute = ({children}) => {
    const [role, isloading] = useRole(); // ✅ CALL useRole()
@@ -8,9 +9,7 @@ const CoustomerRoute = ({children}) => {
     if (isloading) {
         return (
             <div className="flex flex-col items-center justify-center min-h-screen space-y-2">
-                <h1 className="text-lg font-semibold text-primary">
-                    Loading <span className="loading loading-dots loading-md text-primary"></span>
-                </h1>
+               <Loading></Loading>
             </div>
         );
     }

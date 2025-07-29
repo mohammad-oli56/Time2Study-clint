@@ -34,12 +34,14 @@ import Session_Request from "../Admin_dash_components/Session_Request";
 import Reject from "../Tutor_Dash_componentes/Reject";
 import StudentDetails from "../User_Dash_components/StudentDetails";
 import Helpcenter from "../Components/Helpcenter";
+import Errorpage from "../Components/Errorpage"
 
 
 const router = createBrowserRouter([
     {
         path: "/",
         element: <RootLayout></RootLayout>,
+        errorElement:<Errorpage></Errorpage>,
         children: [
             {
                 index: true,
@@ -74,6 +76,7 @@ const router = createBrowserRouter([
     {
         path: '/dashboard',
         element: <Private><Dashboardlayout></Dashboardlayout></Private>,
+         errorElement:<Errorpage></Errorpage>,
         children: [
             {
                 path: '',

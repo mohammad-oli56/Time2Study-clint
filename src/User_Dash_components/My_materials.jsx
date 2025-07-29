@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 import { AuthContext } from '../contex/AuthContex';
 import axios from 'axios';
+import Loading from '../Components/Loding';
 
 const My_materials = () => {
   const [materials, setMaterials] = useState([]);
@@ -47,7 +48,7 @@ const My_materials = () => {
         <h1 className="text-3xl font-bold text-center text-gray-800 mb-8">My Uploaded Materials</h1>
 
         {loading ? (
-          <p className="text-center text-gray-500">Loading materials...</p>
+          <p className="text-center text-gray-500"><Loading></Loading></p>
         ) : error ? (
           <p className="text-center text-red-500">{error}</p>
         ) : materials.length === 0 ? (

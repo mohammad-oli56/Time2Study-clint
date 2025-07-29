@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import UserCard from './UserCard';
 import { AuthContext } from "../contex/AuthContex";
+import Loading from '../Components/Loding';
 
 const AllUsers = () => {
   const { userprofile } = useContext(AuthContext);
@@ -24,7 +25,7 @@ const AllUsers = () => {
     setSearchText(search);
   };
 
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading) return <Loading></Loading>
 
   return (
     <div className="p-4 w-full max-w-screen-xl mx-auto">

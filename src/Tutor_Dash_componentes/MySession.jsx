@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../contex/AuthContex';
 import axios from 'axios';
+import Loading from '../Components/Loding';
 
 const MySession = () => {
   const { userprofile } = useContext(AuthContext);
@@ -35,7 +36,7 @@ const MySession = () => {
       <div className="max-w-7xl mx-auto">
         <h1 className="text-3xl font-bold mb-8 text-center text-blue-700">My Sessions</h1>
 
-        {loading && <p className="text-center text-gray-600">Loading sessions...</p>}
+        {loading && <p className="text-center text-gray-600"><Loading></Loading></p>}
         {error && <p className="text-center text-red-500">{error}</p>}
         {!loading && sessions.length === 0 && (
           <p className="text-center text-gray-500">No sessions found.</p>

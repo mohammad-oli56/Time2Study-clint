@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { AuthContext } from '../contex/AuthContex';
 import { Navigate, useLocation } from 'react-router';
+import Loading from '../Components/Loding';
 
 const Private = ({children}) => {
      const { userprofile, loading } = useContext(AuthContext)
@@ -9,10 +10,7 @@ const Private = ({children}) => {
 
     if (loading) {
         return <div className="flex flex-col items-center justify-center min-h-screen space-y-2">
-            {/* <span className="loading loading-infinity loading-xl text-primary"></span> */}
-            <h1 className="text-lg font-semibold  text-primary">
-                Loading <span className="loading loading-dots loading-md text-primary"></span>
-            </h1>
+            <Loading></Loading>
         </div>
     }
 

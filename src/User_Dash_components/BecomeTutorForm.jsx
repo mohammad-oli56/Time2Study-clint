@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useMemo, useState } from 'react';
 import { AuthContext } from '../contex/AuthContex';
 import { toast } from 'react-toastify';
 import axios from 'axios';
+import Loading from '../Components/Loding';
 
 const BecomeTutorForm = () => {
   const { userprofile } = useContext(AuthContext);
@@ -92,7 +93,7 @@ const BecomeTutorForm = () => {
       <h2 className="text-2xl font-bold mb-6 text-center text-blue-700">Request to Become a Tutor</h2>
 
       {loading ? (
-        <p className="text-center text-gray-500">Loading...</p>
+        <p className="text-center text-gray-500"><Loading></Loading></p>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
 

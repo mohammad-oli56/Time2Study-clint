@@ -47,7 +47,7 @@ const Navbar = () => {
               <NavLink to="/all-session" className="btn">Explore All</NavLink>
               <NavLink to="/tutors" className="btn">Tutors</NavLink>
               {userprofile?.email && <NavLink to="/dashboard" className="btn">Dashboard</NavLink>}
-              <NavLink to="/help-center" className="btn">Help Center</NavLink>
+              {/* <NavLink to="/help-center" className="btn">Help Center</NavLink> */}
             </ul>
           </div>
           <div className="flex justify-center items-center mb-3">
@@ -63,7 +63,7 @@ const Navbar = () => {
             <NavLink to="/all-session" className="btn">Explore All</NavLink>
             <NavLink to="/tutors" className="btn">Tutors</NavLink>
             {userprofile?.email && <NavLink to="/dashboard" className="btn">Dashboard</NavLink>}
-            <NavLink to="/help-center" className="btn">Help Center</NavLink>
+            {/* <NavLink to="/help-center" className="btn">Help Center</NavLink> */}
           </ul>
         </div>
 
