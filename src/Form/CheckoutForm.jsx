@@ -37,81 +37,82 @@ const CheckoutForm = ({ fee, orderdata }) => {
   }, [orderdata]);
 
   const handleSubmit = async (event) => {
-    event.preventDefault();
+  event.preventDefault();
 
-    if (!stripe || !elements) return;
+  if (!stripe || !elements) return;
 
-    setProcessing(true);
-    setCardError(null);
+  setProcessing(true);
+  setCardError(null);
 
-    const card = elements.getElement(CardElement);
-    if (!card) {
-      setProcessing(false);
-      return;
-    }
-
-    // Step 1: Create payment method
-    const { error, paymentMethod } = await stripe.createPaymentMethod({
-      type: 'card',
-      card,
-      billing_details: {
-        name: coustomer?.name || 'Unknown',
-        email: coustomer?.email || 'no@email.com'
-      }
-    });
-
-    if (error) {
-      console.error("❌ Payment method error:", error);
-      setCardError(error.message);
-      setProcessing(false);
-      return;
-    }
-
-    // Step 2: Confirm payment
-    const { paymentIntent, error: confirmError } = await stripe.confirmCardPayment(
-      clientSecret,
-      {
-        payment_method: paymentMethod.id
-      }
-    );
-
-    if (confirmError) {
-      console.error("❌ Payment confirmation error:", confirmError);
-      setCardError(confirmError.message);
-    } 
-    // else {
-    //   console.log("✅ Payment succeeded:", paymentIntent.status);
-    // //   use tostifu   ................
-
-
-    //   // You can now save order to DB or redirect
-
-        
-    // 
-   if (paymentIntent?.status === 'succeeded') {
-  try {
-    orderdata.transactionId = paymentIntent?.id;
-
-    const { data } = await axios.post(
-      `${import.meta.env.VITE_SERVER_URL}/order`,
-      orderdata
-    );
-
-    if (data?.acknowledged) {
-      toast.success("Payment successful and order placed!");
-      navigate('/dashboard/mybookings')
-    } else {
-      toast.error("Order failed to save!");
-    }
-  } catch (error) {
-    console.error("Error while placing order:", error);
-    toast.error("Something went wrong while placing the order.");
-  }
-}
-
-
+  const card = elements.getElement(CardElement);
+  if (!card) {
     setProcessing(false);
-  };
+    return;
+  }
+
+  // Step 1: Create payment method
+  const { error, paymentMethod } = await stripe.createPaymentMethod({
+    type: 'card',
+    card,
+    billing_details: {
+      name: coustomer?.name || 'Unknown',
+      email: coustomer?.email || 'no@email.com',
+    },
+  });
+
+  if (error) {
+    console.error("❌ Payment method error:", error);
+    setCardError(error.message);
+    setProcessing(false);
+    return;
+  }
+
+  // Step 2: Confirm payment
+  const { paymentIntent, error: confirmError } = await stripe.confirmCardPayment(
+    clientSecret,
+    { payment_method: paymentMethod.id }
+  );
+
+  if (confirmError) {
+    console.error("❌ Payment confirmation error:", confirmError);
+    setCardError(confirmError.message);
+    setProcessing(false);
+    return;
+  }
+
+  // Step 3: Save order only if payment succeeded
+  if (paymentIntent?.status === 'succeeded') {
+    try {
+      const order = {
+        ...orderdata,
+        transactionId: paymentIntent.id,
+        status: 'paid',
+        price: paymentIntent.amount / 100, // Stripe returns in cents
+        date: new Date(),
+      };
+
+      const { data } = await axios.post(
+        `${import.meta.env.VITE_SERVER_URL}/order`,
+        order
+      );
+
+      if (data?.insertedId) {
+        toast.success("✅ Payment successful and order placed!");
+        navigate('/dashboard/mybookings');
+      } else if (data?.message === 'Order already exists') {
+        toast.warning("⚠️ You've already booked this session.");
+      } else {
+        toast.error("❌ Order failed to save.");
+      }
+    } catch (error) {
+      console.error("🔥 Error saving order:", error);
+      toast.error("Something went wrong while saving the order.");
+    }
+  }
+
+  setProcessing(false);
+};
+
 
   return (
     <form onSubmit={handleSubmit} className="max-w-md mx-auto space-y-4">

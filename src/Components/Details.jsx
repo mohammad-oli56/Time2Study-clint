@@ -73,14 +73,17 @@ const Details = () => {
       };
 
       const { data } = await axios.post(`${import.meta.env.VITE_SERVER_URL}/order`, orderData);
+
       if (data.insertedId) {
         toast.success("Free session booked successfully!");
-        navigate('/dashboard/mybookings')
+        navigate('/dashboard/mybookings');
+      } else if (data.message === 'Order already exists') {
+        toast.warning("You've already booked this session.");
       } else {
-        toast.warning("Session already booked or something went wrong.");
+        toast.error("Something went wrong while booking.");
       }
     } catch (err) {
-      console.log(err)
+      console.error(err);
       toast.error("Failed to book free session.");
     }
   };
