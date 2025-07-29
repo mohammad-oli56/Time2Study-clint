@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { useLoaderData, useNavigate } from 'react-router';
+import { useLoaderData, useNavigate, useLocation } from 'react-router';
 import Purchse from './Purchse';
 import useRole from '../hook/useRole';
 import Loading from './Loding';
@@ -14,7 +14,8 @@ const Details = () => {
   const [reviewsList, setReviewsList] = useState([]);
   const [totalLikes, setTotalLikes] = useState([]);
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const {
     _id,
@@ -128,27 +129,43 @@ const Details = () => {
             {fee > 0 ? (
               <>
                 <button
-                  disabled={role !== 'student'}
-                  className="btn bg-orange-500 text-white text-lg w-full hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed"
-                  onClick={() => document.getElementById('my_modal_3').showModal()}
+                  onClick={() => {
+                    if (!userprofile?.email) {
+                      navigate('/login', { state: { from: location } }); // Redirect back after login
+                    } else if (role === 'student') {
+                      document.getElementById('my_modal_3').showModal(); // Open modal
+                    }
+                  }}
+                  className="btn bg-orange-500 text-white text-lg w-full hover:bg-orange-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                  disabled={userprofile?.email && role !== 'student'}
                 >
                   Purchase Now
                 </button>
-                {role !== 'student' && (
-                  <p className="text-red-500 text-sm">Only students can buy</p>
+
+                {/* Only show warning if user is logged in but not student */}
+                {userprofile?.email && role !== 'student' && (
+                  <p className="text-red-500 text-sm mt-1">Only students can buy</p>
                 )}
+
+                {/* Modal component */}
                 <Purchse session={sessiondata} />
               </>
             ) : (
               <>
                 <button
-                  onClick={handleFreeOrder}
-                  disabled={role !== 'student'}
+                  onClick={() => {
+                    if (!userprofile?.email) {
+                      navigate('/login', { state: { from: location } });
+                    } else if (role === 'student') {
+                      handleFreeOrder();
+                    }
+                  }}
+                  disabled={userprofile?.email && role !== 'student'}
                   className="bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 w-full rounded transition disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Book This Free Session
+                  {userprofile?.email ? 'Book This Free Session' : 'Login to Book'}
                 </button>
-                {role !== 'student' && (
+                {role !== 'student' && userprofile?.email && (
                   <p className="text-red-500 text-sm mt-1">Only students can book free sessions</p>
                 )}
               </>

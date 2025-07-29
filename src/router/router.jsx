@@ -70,7 +70,7 @@ const router = createBrowserRouter([
         Component: Login
     },
     {
-        path: "signup",
+        path: "/signup",
         Component: Signup
     },
     {
