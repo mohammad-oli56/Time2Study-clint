@@ -30,8 +30,8 @@ const Navbar = () => {
   }, [userr, userprofile]);
 
   return (
-    <div>
-      <div className="navbar bg-cyan-50 sticky top-0 z-50 shadow-sm">
+    <div className='sticky top-0 z-50'>
+      <div className="navbar bg-cyan-200  shadow-sm">
         {/* Navbar Start */}
         <div className="navbar-start">
           <div className="dropdown">
