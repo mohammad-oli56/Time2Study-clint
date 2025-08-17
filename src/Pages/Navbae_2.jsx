@@ -1,14 +1,23 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';  // ✅ fixed
 import { IoMenu } from 'react-icons/io5';
 import { AuthContext } from '../contex/AuthContex';
 import axios from 'axios';
 import Loading from '../Components/Loding';
+import useRole from '../hook/useRole';
+
+// extra icons
+import { IoBookOutline, IoCreateOutline, IoDocumentTextOutline } from "react-icons/io5";
+import { MdOutlineEventNote, MdDashboardCustomize, MdUploadFile, MdOutlineViewList } from "react-icons/md";
+import { FaChalkboardTeacher, FaUsers } from "react-icons/fa";
+import { RiFolderUserLine } from "react-icons/ri";
 
 const Navbae_2 = () => {
   const { userprofile, handelLogout } = useContext(AuthContext);
   const [userr, setUserr] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const [role, isloading] = useRole();
 
   useEffect(() => {
     axios
@@ -23,7 +32,7 @@ const Navbae_2 = () => {
       });
   }, []);
 
-  if (loading) return <Loading />;
+  if (loading || isloading) return <Loading />;  // ✅ merged condition
 
   const owner = Array.isArray(userr)
     ? userr.find(user => userprofile?.email === user.email)
@@ -33,7 +42,7 @@ const Navbae_2 = () => {
     <div className="navbar bg-cyan-50 sticky top-0 z-50 shadow-sm">
       <div className="navbar-start">
         {/* Mobile Drawer */}
-        <div className="drawer lg:hidden mb-3.5 mr-2.5">
+        <div className="drawer lg:hidden mb-3.5 ">
           <input id="my-drawer" type="checkbox" className="drawer-toggle" />
           <div className="drawer-content">
             <label htmlFor="my-drawer" className="drawer-button">
@@ -43,15 +52,77 @@ const Navbae_2 = () => {
           <div className="drawer-side">
             <label htmlFor="my-drawer" className="drawer-overlay" />
             <ul className="menu bg-base-200 text-base-content min-h-full w-80 p-4">
-              <NavLink to="/" className="btn">Home</NavLink>
-              <NavLink to="/all-session" className="btn">Explore All</NavLink>
-              <NavLink to="/help-center" className="btn">Help Center</NavLink>
+              {/* Student */}
+              {role === 'student' && (
+                <div>
+                  <h1 className="text-center font-semibold text-gray-600 mb-2">My Dashboard</h1>
+                  <NavLink to="/dashboard/mybookings" className="btn flex items-center gap-2">
+                    <IoBookOutline /> My Bookings
+                  </NavLink>
+                  <NavLink to="/dashboard/crearnote" className="btn flex items-center gap-2">
+                    <IoCreateOutline /> Create Note
+                  </NavLink>
+                  <NavLink to="/dashboard/mynote" className="btn flex items-center gap-2">
+                    <MdOutlineEventNote /> My Notes
+                  </NavLink>
+                  <NavLink to="/dashboard/materials" className="btn flex items-center gap-2">
+                    <IoDocumentTextOutline /> My Materials
+                  </NavLink>
+                  <NavLink to="/dashboard/becometutor" className="btn text-black flex items-center gap-2">
+                    <FaChalkboardTeacher className="text-lg" /> Become a Tutor
+                  </NavLink>
+                </div>
+              )}
+
+              {/* Tutor */}
+              {role === 'tutor' && (
+                <div>
+                  <h1 className="text-center font-semibold text-gray-600 mt-4 mb-2">Tutor Dashboard</h1>
+                  <NavLink to="/dashboard/creatsession" className="btn flex items-center gap-2">
+                    <FaChalkboardTeacher /> Create Session
+                  </NavLink>
+                  <NavLink to="/dashboard/mysession" className="btn flex items-center gap-2">
+                    <MdDashboardCustomize /> My Sessions
+                  </NavLink>
+                  <NavLink to="/dashboard/upload" className="btn flex items-center gap-2">
+                    <MdUploadFile /> Upload Materials
+                  </NavLink>
+                  <NavLink to="/dashboard/viewmaterials" className="btn flex items-center gap-2">
+                    <MdOutlineViewList /> View Materials
+                  </NavLink>
+                  <NavLink to="/dashboard/reject" className="btn flex items-center gap-2">
+                    <MdOutlineViewList /> Rejected Sessions
+                  </NavLink>
+                </div>
+              )}
+
+              {/* Admin */}
+              {role === 'admin' && (
+                <div>
+                  <h1 className="text-center font-semibold text-gray-600 mt-4 mb-2">Admin Dashboard</h1>
+                  <NavLink to="/dashboard/viewAllusers" className="btn flex items-center gap-2">
+                    <FaUsers /> All Users
+                  </NavLink>
+                  <NavLink to="/dashboard/admonsession" className="btn flex items-center gap-2">
+                    <FaChalkboardTeacher /> All Sessions
+                  </NavLink>
+                  <NavLink to="/dashboard/request" className="btn flex items-center gap-2">
+                    <RiFolderUserLine /> Requests
+                  </NavLink>
+                  <NavLink to="/dashboard/viewAllmaterials" className="btn flex items-center gap-2">
+                    <IoDocumentTextOutline /> All Materials
+                  </NavLink>
+                  <NavLink to="/dashboard/session-request" className="btn flex items-center gap-2">
+                    <IoDocumentTextOutline /> Session Request
+                  </NavLink>
+                </div>
+              )}
             </ul>
           </div>
         </div>
 
         {/* Logo */}
-        <div className="flex items-center mb-3">
+        <div className="flex items-center mb-3 -ml-35">
           <img className="w-6 h-6" src="/src/assets/back2study_logo.jpeg" alt="Logo" />
           <h1 className="hidden sm:inline font-bold text-2xl ml-2">Time2Study</h1>
         </div>

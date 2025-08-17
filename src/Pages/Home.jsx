@@ -46,16 +46,26 @@ const Home = () => {
       <div data-aos="fade-down">
         <Banner />
       </div>
+
+
       <Text />
+
+
       <h1 className="text-center mt-16 mb-5 underline font-bold text-2xl">Sessions</h1>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 min-h-[calc(100vh-116px)] max-w-screen-2xl mx-auto px-8 md:px-12 lg:px-16">
         {data.slice(0, 6).map(dat => (
           <CardsComponents key={dat._id} dat={dat} />
         ))}
       </div>
+
+
+
       <div className="min-h-[calc(100vh-116px)] mt-20 max-w-screen-2xl mx-auto px-8 md:px-12 lg:px-16">
         <Manage />
       </div>
+
+
+
       <Faquestion />
     </div>
   );

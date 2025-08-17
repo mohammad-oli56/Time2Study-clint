@@ -36,14 +36,23 @@ const Faquestion = () => {
     };
 
     return (
-        <div className="max-w-5xl mx-auto  px-4">
-          
-            <div className="flex justify-between gap-20 items-center">
-                <div className="flex-1">
-                    <img src="https://i.ibb.co/WpBRFLmY/FAQtest2-927x1024-png.webp" alt="" />
+        <div className="max-w-6xl mx-auto px-4 py-12">
+            <div className="flex flex-col lg:flex-row gap-10 items-center lg:items-start">
+                {/* Image */}
+                <div className="flex-1 flex justify-center">
+                    <img
+                        src="https://i.ibb.co/WpBRFLmY/FAQtest2-927x1024-png.webp"
+                        alt="FAQ Illustration"
+                        className="w-full max-w-sm lg:max-w-md rounded-xl object-contain"
+                    />
                 </div>
-                <div className="flex-1">
-                      <h2 className="text-3xl font-bold text-center mb-8 text-gray-800">Frequently Asked Questions</h2>
+
+                {/* FAQ Section */}
+                <div className="flex-1 w-full">
+                    <h2 className="text-2xl md:text-3xl font-bold text-center lg:text-left mb-8 text-gray-800">
+                        Frequently Asked Questions
+                    </h2>
+
                     {faqData.map((item, index) => (
                         <div
                             key={index}
@@ -53,22 +62,21 @@ const Faquestion = () => {
                                 onClick={() => toggle(index)}
                                 className="w-full text-left px-5 py-4 bg-white hover:bg-gray-50 flex justify-between items-center"
                             >
-                                <span className="text-lg font-medium text-gray-900">
+                                <span className="text-base md:text-lg font-medium text-gray-900">
                                     {item.question}
                                 </span>
                                 <span className="text-2xl text-orange-500">
-                                    {openIndex === index ? "-" : "+"}
+                                    {openIndex === index ? "−" : "+"}
                                 </span>
                             </button>
                             {openIndex === index && (
-                                <div className="px-5 pb-4 text-gray-700 bg-gray-50">
+                                <div className="px-5 pb-4 text-gray-700 bg-gray-50 text-sm md:text-base">
                                     {item.answer}
                                 </div>
                             )}
                         </div>
                     ))}
                 </div>
-
             </div>
         </div>
     );
