@@ -35,6 +35,7 @@ import Reject from "../Tutor_Dash_componentes/Reject";
 import StudentDetails from "../User_Dash_components/StudentDetails";
 import Helpcenter from "../Components/Helpcenter";
 import Errorpage from "../Components/Errorpage"
+import OverviewPage from "../Components/Overview";
 
 
 const router = createBrowserRouter([
@@ -165,6 +166,14 @@ const router = createBrowserRouter([
            {
             path:'/dashboard/help',
             element:<Helpcenter></Helpcenter>
+           },
+           {
+            path:'/dashboard/overview',
+            element:<OverviewPage></OverviewPage>
+           },
+           {
+            path:'/dashboard/profile',
+            element:<First></First>
            }
         ]
     }

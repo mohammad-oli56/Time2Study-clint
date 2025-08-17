@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router';
 import { IoBookOutline, IoCreateOutline, IoDocumentTextOutline } from 'react-icons/io5';
 import { FaChalkboardTeacher, FaUsers, FaHome, FaRegQuestionCircle } from 'react-icons/fa';
-import { MdUploadFile, MdOutlineViewList, MdDashboardCustomize, MdOutlineEventNote } from 'react-icons/md';
+import { MdUploadFile, MdOutlineViewList, MdDashboardCustomize, MdOutlineEventNote, MdDashboard } from 'react-icons/md';
 import { RiFolderUserLine } from 'react-icons/ri';
 import useRole from '../hook/useRole';
 import Loading from './Loding';
@@ -40,7 +40,7 @@ const Sidebar = () => {
                         </div>
                     }
                     {/*   */}
-                    {role==='tutor'&&
+                    {role === 'tutor' &&
                         <div>
                             <h1 className="text-center font-semibold text-gray-600 mt-4 mb-2">Tutor Dashboard</h1>
                             <NavLink to="/dashboard/creatsession" className="btn flex items-center gap-2">
@@ -55,14 +55,14 @@ const Sidebar = () => {
                             <NavLink to="/dashboard/viewmaterials" className="btn flex items-center gap-2">
                                 <MdOutlineViewList /> View Materials
                             </NavLink>
-                             <NavLink to="/dashboard/reject" className="btn flex items-center gap-2">
+                            <NavLink to="/dashboard/reject" className="btn flex items-center gap-2">
                                 <MdOutlineViewList /> Rejected Sessions
                             </NavLink>
 
                         </div>
                     }
                     {/*   */}
-                    {role==='admin'&&
+                    {role === 'admin' &&
                         <div>
                             <h1 className="text-center font-semibold text-gray-600 mt-4 mb-2">Admin Dashboard</h1>
                             <NavLink to="/dashboard/viewAllusers" className="btn flex items-center gap-2">
@@ -89,8 +89,11 @@ const Sidebar = () => {
                 <hr className="border border-gray-300 border-dashed my-3" />
 
                 <div className="flex flex-col gap-2">
-                    <NavLink to="/dashboard" className="btn flex items-center gap-2">
-                        <FaHome /> Prifile
+                    <NavLink to="/dashboard/profile" className="btn flex items-center gap-2">
+                        <FaRegQuestionCircle /> Profile
+                    </NavLink>
+                    <NavLink to="/dashboard/overview" className="btn flex items-center gap-2">
+                        <MdDashboard className="text-lg" /> Overview
                     </NavLink>
                     <NavLink to="/dashboard/help" className="btn flex items-center gap-2">
                         <FaRegQuestionCircle /> Help Center
