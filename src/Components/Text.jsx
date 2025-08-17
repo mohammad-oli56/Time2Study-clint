@@ -2,7 +2,7 @@ import React from "react";
 
 const Text = () => {
   return (
-    <div className="text-center px-6 md:px-16 lg:px-32 py-12 mb-6 bg-gradient-to-t from-pink-100 to-white rounded-b-[2rem] shadow-sm">
+    <div className="text-center px-6 md:px-16  py-12 mb-6 bg-gradient-to-t from-pink-100 to-white rounded-b-[2rem] shadow-sm">
       <h1 className="font-bold text-3xl md:text-4xl lg:text-5xl mb-6 leading-snug">
         Fuel your learning journey with{" "}
         <span className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent font-extrabold">

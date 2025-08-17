@@ -65,7 +65,7 @@ const Navbar = () => {
     <div className="sticky top-0 z-50">
       <div className="navbar bg-cyan-200 shadow-sm">
         {/* Navbar Start */}
-        <div className="navbar-start">
+        <div className="navbar-start ml-12">
           {/* Mobile Dropdown */}
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
