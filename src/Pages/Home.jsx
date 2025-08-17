@@ -6,6 +6,11 @@ import Manage from '../Components/Manage';
 import Faquestion from '../Components/Faquestion';
 import axios from 'axios';
 import Loading from '../Components/Loding';
+import SalesPromotion from '../Components/SalesPromotion';
+import Reviews from '../Components/Reviews';
+import NewsletterSignup from '../Components/NewsletterSignup';
+import HowItWorks from '../Components/HowItWorks';
+import PricingPlans from '../Components/PricingPlans';
 
 const Home = () => {
   const [allSessions, setAllSessions] = useState([]);
@@ -64,7 +69,11 @@ const Home = () => {
         <Manage />
       </div>
 
-
+        <HowItWorks></HowItWorks>
+        <PricingPlans></PricingPlans>
+        <NewsletterSignup></NewsletterSignup>
+        <Reviews></Reviews>
+        <SalesPromotion></SalesPromotion>
 
       <Faquestion />
     </div>

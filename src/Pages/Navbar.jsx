@@ -45,18 +45,18 @@ const Navbar = () => {
   const protectedRoutes = (
     <>
       <NavLink to="/dashboard" className="btn">Dashboard</NavLink>
-
+ 
       {/* Role-based extra routes */}
       {role === 'student' && (
-        <NavLink to="/my-bookings" className="btn">My Bookings</NavLink>
+        <NavLink to="/dashboard/mybookings" className="btn">My Bookings</NavLink>
       )}
 
       {role === 'tutor' && (
-        <NavLink to="/my-sessions" className="btn">My Sessions</NavLink>
+        <NavLink to="/dashboard/mysession" className="btn">My Sessions</NavLink>
       )}
 
       {role === 'admin' && (
-        <NavLink to="/section-request" className="btn">Section Requests</NavLink>
+        <NavLink to="/dashboard/admonsession" className="btn">Section Requests</NavLink>
       )}
     </>
   );
